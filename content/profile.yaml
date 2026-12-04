@@ -110,8 +110,8 @@ featured_projects:
     supervisor: "doc. RNDr. Pavel Kocán, Ph.D."
     tags: [Python, Pyodide, JupyterLite, "control loops", "SPM"]
     summary:
-      cs: "Výuková simulace zpětnovazební smyčky rastrovacího tunelového mikroskopu a mikroskopu atomárních sil, ovládaná posuvníky přímo v prohlížeči."
-      en: "A teaching simulation of the feedback loop of a scanning tunnelling microscope and an atomic force microscope, controlled with sliders directly in the browser."
+      cs: "Výuková simulace zpětnovazební smyčky rastrovacího tunelového mikroskopu a mikroskopu atomárních sil, běžící přímo v prohlížeči."
+      en: "A teaching simulation of the feedback loop of a scanning tunnelling microscope and an atomic force microscope, running directly in the browser."
     body:
       cs:
         - "Simulace zpětnovazební smyčky STM (režim konstantního proudu) a frekvenčně modulovaného AFM (qPlus senzor). Místo úprav kódu se ovládá posuvníky: P / I / PI regulátor, různé povrchy, šum škálovaný z naměřených hodnot, režim konstantního proudu vs. konstantní výšky."
@@ -183,10 +183,10 @@ featured_projects:
     body:
       cs:
         - "Program z dráhových elementů řeší Keplerovu rovnici a počítá efemeridy: rektascenzi, deklinaci, vzdálenosti od Země a Slunce a elongaci. Zvládá eliptické, parabolické i hyperbolické dráhy, třeba kometu C/2017 K2 (PANSTARRS)."
-        - "Interaktivní Sluneční soustava v úvodu tohoto webu počítá polohy planet stejným principem a kometa C/2017 K2 v ní letí po dráze z mých vstupních dat."
+        - "Interaktivní Sluneční soustava níže počítá polohy planet stejným principem a kometa C/2017 K2 v ní letí po dráze z mých vstupních dat."
       en:
         - "From orbital elements the program solves Kepler's equation and computes ephemerides: right ascension, declination, distances from Earth and Sun, and elongation. It handles elliptic, parabolic and hyperbolic orbits, e.g. comet C/2017 K2 (PANSTARRS)."
-        - "The interactive Solar System at the top of this site computes planetary positions on the same principle, and comet C/2017 K2 flies along the orbit from my input data."
+        - "The interactive Solar System below computes planetary positions on the same principle, and comet C/2017 K2 flies along the orbit from my input data."
     results:
       - { cs: "3. místo v SOČ (fyzika)", en: "3rd place in SOČ (physics)" }
       - { cs: "Eliptické, parabolické i hyperbolické dráhy", en: "Elliptic, parabolic and hyperbolic orbits" }

@@ -1,0 +1,15 @@
+---
+// A project's preview image (snapshot of its visualization), used on cards and as the static fallback
+// of the interactive figures.
+import { THUMB_H, THUMB_W, thumbSrc } from '../lib/thumbs';
+
+interface Props { slug: string; alt?: string; eager?: boolean }
+const { slug, alt = '', eager = false } = Astro.props;
+const src = thumbSrc(slug);
+---
+
+{src && <img class="thumb" src={src} alt={alt} width={THUMB_W} height={THUMB_H} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+
+<style>
+  .thumb { display: block; width: 100%; height: auto; }
+</style>

@@ -1,12 +1,13 @@
 ---
 // One project, used on the home page (featured grid) and on /projects/ (full list).
-// Featured projects link to their subpage and show a preview of their visualization;
+// Featured projects link to their subpage and show a snapshot of their visualization with a short caption;
 // the others have no subpage and show their figure (if any), which opens in the zoom dialog.
-import VizGlyph from './VizGlyph.astro';
-import { useT, type Lang } from '../i18n/ui';
+import Thumb from './Thumb.astro';
+import { useT, type Lang, type UiKey } from '../i18n/ui';
 import { localPath, withBase } from '../lib/paths';
 import type { FeaturedProject, OtherProject } from '../lib/profile';
-import { loc } from '../lib/typo';
+import { thumbSrc } from '../lib/thumbs';
+import { loc, typoFor } from '../lib/typo';
 
 interface Props {
   lang: Lang;
@@ -18,7 +19,8 @@ interface Props {
 const { lang, project: p, featured, layout = 'card' } = Astro.props;
 const t = useT(lang);
 const href = featured ? localPath(lang, `/projects/${p.slug}/`) : undefined;
-const viz = featured ? (p as FeaturedProject).visualization : undefined;
+const vizKey = featured ? (p as FeaturedProject).visualization : undefined;
+const viz = vizKey && thumbSrc(p.slug) ? vizKey : undefined;
 const image = featured ? undefined : (p as OtherProject).image;
 const Title = layout === 'row' ? 'h2' : 'h3';
 ---
@@ -27,7 +29,14 @@ const Title = layout === 'row' ? 'h2' : 'h3';
   id={`project-${p.slug}`}
   class:list={['pcard', `pcard--${layout}`, { 'pcard--link': href, 'pcard--has-preview': viz || image }]}
 >
-  {viz && <div class="pcard__preview"><VizGlyph kind={viz} /></div>}
+  {
+    viz && (
+      <figure class="pcard__preview">
+        <div class="pcard__frame"><Thumb slug={p.slug} /></div>
+        <figcaption>{typoFor(lang)(t(`thumb.${viz}` as UiKey))}</figcaption>
+      </figure>
+    )
+  }
   {
     image && (
       <a class="pcard__figure" href={withBase(image.src)} data-zoom aria-label={t('projects.enlarge')}>
@@ -53,15 +62,30 @@ const Title = layout === 'row' ? 'h2' : 'h3';
     gap: var(--s-4);
     scroll-margin-top: calc(var(--header-h) + var(--s-5));
   }
-  .pcard__preview {
-    padding: var(--s-4);
+  /* Figure-like preview: the image in a thin frame, a one-line mono caption under it. */
+  .pcard__preview { margin: 0; }
+  .pcard__frame {
+    overflow: hidden;
     border: 1px solid var(--c-line);
-    border-radius: var(--r-md);
+    border-radius: var(--r-sm);
     background: var(--c-deep);
     transition: border-color var(--dur) var(--ease);
   }
-  .pcard--link:hover .pcard__preview,
-  .pcard--link:focus-within .pcard__preview { border-color: var(--c-ice); }
+  .pcard__frame :global(img) { transition: transform 600ms var(--ease), opacity var(--dur) var(--ease); opacity: 0.92; }
+  .pcard--link:hover .pcard__frame,
+  .pcard--link:focus-within .pcard__frame { border-color: var(--c-ice); }
+  .pcard--link:hover .pcard__frame :global(img),
+  .pcard--link:focus-within .pcard__frame :global(img) { opacity: 1; transform: scale(1.02); }
+  @media (prefers-reduced-motion: reduce) {
+    .pcard__frame :global(img) { transition: none; transform: none !important; }
+  }
+  .pcard__preview figcaption {
+    margin-top: var(--s-2);
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    line-height: 1.5;
+    color: var(--c-dim);
+  }
 
   .pcard__title { font-size: var(--t-h3); }
   .pcard__title a { color: var(--c-star); text-decoration: none; }

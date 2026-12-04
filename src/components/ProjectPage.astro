@@ -2,19 +2,18 @@
 import Base from '../layouts/Base.astro';
 import DeuteronChart from './DeuteronChart.astro';
 import KmcCrystal from './KmcCrystal.astro';
-import StmTip from './StmTip.astro';
-import VizGlyph from './VizGlyph.astro';
+import StmScan from './StmScan.astro';
+import SolarSystem from './SolarSystem.astro';
 import { useT, type Lang } from '../i18n/ui';
 import { localPath, withBase } from '../lib/paths';
 import type { FeaturedProject } from '../lib/profile';
-import { loc } from '../lib/typo';
+import { loc, typoFor } from '../lib/typo';
 
 interface Props { lang: Lang; project: FeaturedProject }
 const { lang, project: p } = Astro.props;
 const t = useT(lang);
 const body = p.body[lang].map((text) => loc(text, lang));
 const links = p.links ?? [];
-const interactive = ['kmc-crystal', 'deuteron-wavefunction', 'stm-tip-animation'];
 ---
 
 <Base lang={lang} title={loc(p.title, lang)} description={loc(p.summary, lang)}>
@@ -39,8 +38,15 @@ const interactive = ['kmc-crystal', 'deuteron-wavefunction', 'stm-tip-animation'
     <figure class="project__viz" data-viz={p.visualization}>
       {p.visualization === 'kmc-crystal' && <KmcCrystal lang={lang} />}
       {p.visualization === 'deuteron-wavefunction' && <DeuteronChart lang={lang} />}
-      {p.visualization === 'stm-tip-animation' && <StmTip lang={lang} />}
-      {!interactive.includes(p.visualization ?? '') && <VizGlyph kind={p.visualization} />}
+      {p.visualization === 'stm-tip-animation' && <StmScan lang={lang} />}
+      {
+        p.visualization === 'hero-solar-system' && (
+          <>
+            <div class="project__solar"><SolarSystem lang={lang} centred /></div>
+            <figcaption class="viz-caption">{typoFor(lang)(t('hero.caption'))} {typoFor(lang)(t('hero.captionScale'))}</figcaption>
+          </>
+        )
+      }
     </figure>
 
     {
@@ -131,6 +137,10 @@ const interactive = ['kmc-crystal', 'deuteron-wavefunction', 'stm-tip-animation'
 
   .project__body { display: grid; gap: var(--s-4); max-width: var(--measure); }
 
+  .project__solar { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-sm); overflow: hidden; }
+  @media (max-width: 36rem) {
+    .project__solar { aspect-ratio: 4 / 5; } /* room for the wrapped controls on phones */
+  }
   .project__viz {
     margin-inline: 0;
     padding: var(--s-5);

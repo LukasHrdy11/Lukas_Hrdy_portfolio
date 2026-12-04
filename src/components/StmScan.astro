@@ -1,6 +1,8 @@
 ---
-// AFM/STM project figure (PLAN.md §6.4): a deliberately simplified constant-current feedback sketch.
-import VizGlyph from './VizGlyph.astro';
+// AFM/STM project figure (PLAN.md §10.2): a constant-current STM image of Si(111)-7×7 (simplified DAS model)
+// builds up line by line, next to the height profile of the current scan line. An illustration, not demo output.
+// Without JS the static snapshot (the project thumbnail) stays.
+import Thumb from './Thumb.astro';
 import { useT, type Lang } from '../i18n/ui';
 import { typoFor } from '../lib/typo';
 
@@ -13,8 +15,9 @@ const typo = typoFor(lang);
 <div class="stm" data-stm data-lang={lang}>
   <p class="stm__note">{typo(t('stm.note'))}</p>
   <div class="stm__stage">
-    <div class="stm__fallback"><VizGlyph kind="stm-tip-animation" /></div>
-    <canvas class="stm__canvas" role="img" aria-label={t('stm.alt')}></canvas>
+    <div class="stm__fallback"><Thumb slug="afm-stm" alt={t('stm.alt')} /></div>
+    <canvas class="stm__image" data-image role="img" aria-label={t('stm.alt')}></canvas>
+    <canvas class="stm__profile" data-profile aria-hidden="true"></canvas>
   </div>
   <div class="stm__live">
     <ul class="viz-legend">
@@ -29,12 +32,12 @@ const typo = typoFor(lang);
       </button>
       <label class="stm__gain">
         <span>{t('stm.p')}</span>
-        <input type="range" class="viz-range" data-gain="p" min="0" max="1.5" step="0.05" value="0.3" />
+        <input type="range" class="viz-range" data-gain="p" min="0" max="1.5" step="0.05" value="0.6" />
         <output data-out="p"></output>
       </label>
       <label class="stm__gain">
         <span>{t('stm.i')}</span>
-        <input type="range" class="viz-range" data-gain="i" min="0.5" max="40" step="0.5" value="8" />
+        <input type="range" class="viz-range" data-gain="i" min="0.5" max="40" step="0.5" value="15" />
         <output data-out="i"></output>
       </label>
     </div>
@@ -46,7 +49,7 @@ const typo = typoFor(lang);
   import { whenVisible } from '../scripts/chart';
   for (const root of document.querySelectorAll<HTMLElement>('[data-stm]')) {
     whenVisible(root, () => {
-      import('../scripts/stm-tip').then((m) => m.mountStmTip(root)).catch(() => {});
+      import('../scripts/stm-scan').then((m) => m.mountStmScan(root)).catch(() => {});
     });
   }
 </script>
@@ -54,9 +57,20 @@ const typo = typoFor(lang);
 <style>
   .stm { font-family: var(--f-mono); font-size: 0.75rem; }
   .stm__note { color: var(--c-amber); }
-  .stm__stage { margin-top: var(--s-4); overflow: hidden; }
-  .stm__canvas { display: none; width: 100%; }
-  .stm.is-live .stm__canvas { display: block; }
+  .stm__stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px; /* matches the gap assumed in stm-scan.ts */
+    align-items: stretch;
+    margin-top: var(--s-4);
+  }
+  .stm__fallback { width: 100%; border-radius: var(--r-sm); overflow: hidden; }
+  .stm__image,
+  .stm__profile { display: none; }
+  .stm__image { border-radius: var(--r-sm); background: #000; }
+  .stm__profile { border-left: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+  .stm.is-live .stm__image,
+  .stm.is-live .stm__profile { display: block; }
   .stm.is-live .stm__fallback,
   .stm:not(.is-live) .stm__live { display: none; }
   .stm__live { display: grid; gap: var(--s-4); margin-top: var(--s-3); }

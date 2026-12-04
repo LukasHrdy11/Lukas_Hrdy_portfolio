@@ -1,7 +1,7 @@
 ---
 // kMC project figure (PLAN.md §6.2): the simulated crystal in 3D, browsable level by level.
-// The static drawing (VizGlyph) is rendered first and stays when WebGL or JS is unavailable.
-import VizGlyph from './VizGlyph.astro';
+// The static snapshot (the project thumbnail) is shown first and stays when WebGL or JS is unavailable.
+import Thumb from './Thumb.astro';
 import { useT, type Lang, type UiKey } from '../i18n/ui';
 import { withBase } from '../lib/paths';
 import { typoFor } from '../lib/typo';
@@ -26,7 +26,7 @@ const views = ['oblique', 'top', 'side'];
 
 <div class="kmc" data-kmc data-src={withBase('/data/kmc-t10-crystal.json')} data-strings={JSON.stringify(strings)}>
   <div class="kmc__stage" data-stage>
-    <div class="kmc__fallback"><VizGlyph kind="kmc-crystal" /></div>
+    <div class="kmc__fallback"><Thumb slug="kmc-sapphire" alt={t('kmc.alt')} /></div>
     <canvas class="kmc__canvas" tabindex="0" role="img" aria-label={t('kmc.alt')} aria-describedby="kmc-hint"></canvas>
     <p id="kmc-hint" class="visually-hidden">{t('kmc.hint')}</p>
     <p class="kmc__count" data-count aria-live="polite"></p>

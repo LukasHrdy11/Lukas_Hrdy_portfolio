@@ -1,7 +1,7 @@
 ---
 // Deuteron project figure (PLAN.md §6.3): u(r), w(r) and the potential, with a hover readout.
-// The static drawing (VizGlyph, the same curves) stays when JS is unavailable.
-import VizGlyph from './VizGlyph.astro';
+// The static snapshot of the same chart (the project thumbnail) stays when JS is unavailable.
+import Thumb from './Thumb.astro';
 import deuteron from '../../public/data/deuteron.json';
 import { useT, type Lang } from '../i18n/ui';
 import { typoFor } from '../lib/typo';
@@ -39,7 +39,7 @@ const strings = {
       <li><i class="warm"></i>{t('deut.legend.vt')}</li>
     </ul>
   </div>
-  <div class="deut__plot" data-plot><VizGlyph kind="deuteron-wavefunction" /></div>
+  <div class="deut__plot" data-plot><Thumb slug="deuteron" alt={t('deut.alt')} /></div>
   <p class="deut__readout" data-readout aria-live="off"></p>
   <p class="deut__stats">
     <span>E<sub>B</sub> = {fmt(deuteron.binding_energy_MeV, 2)} MeV ({t('deut.exp')} {fmt(deuteron.binding_energy_exp_MeV, 4)} MeV)</span>

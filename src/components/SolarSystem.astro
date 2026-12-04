@@ -5,8 +5,8 @@ import HeroScene from './HeroScene.astro';
 import { useT, type Lang, type UiKey } from '../i18n/ui';
 import { withBase } from '../lib/paths';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; /** Sun in the middle (figure) instead of right of the hero text. */ centred?: boolean }
+const { lang, centred = false } = Astro.props;
 const t = useT(lang);
 
 const bodyKeys = ['Sun', 'Mercury', 'Venus', 'EM_Bary', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'comet'];
@@ -25,7 +25,7 @@ const speeds: [number, UiKey][] = [
 ];
 ---
 
-<div class="solar" data-solar data-orbits={withBase('/data/orbits.json')} data-strings={JSON.stringify(strings)}>
+<div class="solar" data-solar data-centred={centred ? '' : undefined} data-orbits={withBase('/data/orbits.json')} data-strings={JSON.stringify(strings)}>
   <div class="solar__fallback"><HeroScene lang={lang} /></div>
   <canvas class="solar__canvas" tabindex="0" role="img" aria-label={t('solar.alt')} aria-describedby="solar-hint"></canvas>
   <p id="solar-hint" class="visually-hidden">{t('solar.hint')}</p>

@@ -450,7 +450,8 @@ export async function mountSolarSystem(root: HTMLElement): Promise<void> {
 
     camera.aspect = width / height;
     // Wide layout: the text sits on the left, so the Sun moves to ~2/3 of the width.
-    const shift = wide.matches ? 0.16 : 0;
+    // Embedded as a figure (data-centred, e.g. the ephemerides page): keep the Sun in the middle.
+    const shift = wide.matches && !('centred' in root.dataset) ? 0.16 : 0;
     if (shift) camera.setViewOffset(width, height, -shift * width, 0, width, height);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
