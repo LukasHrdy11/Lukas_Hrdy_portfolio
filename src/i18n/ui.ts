@@ -18,7 +18,7 @@ export const ui = {
     'hero.cvLabel': 'CV (PDF)',
     'hero.youtube': 'YouTube channel',
     'hero.caption':
-      'Planet positions computed in your browser from JPL Keplerian elements (Standish & Williams 1992); comet C/2017 K2 uses the orbital elements from my SOČ project.',
+      'Planet positions computed in your browser from JPL Keplerian elements (Standish & Williams 1992). The comet is the brightest one on the day the site was built: orbit from the JPL Small-Body Database, predicted total magnitude and position from JPL Horizons, refreshed daily.',
     'hero.captionScale': 'Distances are compressed (√r); sizes are not to scale.',
     'hero.captionLink': 'About the ephemerides project',
     'hero.kmc.link': 'About the kMC project',
@@ -32,9 +32,9 @@ export const ui = {
     'kmcHero.layers': 'Layers',
     'kmcHero.grid': 'Grid',
     'solar.alt':
-      'Interactive 3D model of the Solar System: the Sun, eight planets and comet C/2017 K2 at the displayed date',
+      'Interactive 3D model of the Solar System: the Sun, eight planets and the brightest comet of the day at the displayed date',
     'solar.hint':
-      'Drag to rotate. With the keyboard: arrow keys rotate, plus and minus zoom, space plays or pauses.',
+      'Drag to rotate; click the Sun or a planet to fly to it. With the keyboard: arrow keys rotate, plus and minus zoom, space plays or pauses, 0 flies to the Sun and 1 to 8 to the planets, Escape returns to the overview.',
     'solar.controls': 'Simulation controls',
     'solar.play': 'Play',
     'solar.pause': 'Pause',
@@ -46,6 +46,7 @@ export const ui = {
     'solar.date': 'Simulated date',
     'solar.now': 'Now',
     'solar.labels': 'Labels',
+    'solar.back': 'Overview',
     'solar.zoomIn': 'Zoom in',
     'solar.zoomOut': 'Zoom out',
     'body.Sun': 'Sun',
@@ -57,7 +58,11 @@ export const ui = {
     'body.Saturn': 'Saturn',
     'body.Uranus': 'Uranus',
     'body.Neptune': 'Neptune',
-    'body.comet': 'C/2017 K2',
+    'comet.title': 'Brightest comet',
+    'comet.ra': 'RA',
+    'comet.dec': 'Dec.',
+    'comet.asOf': 'JPL Horizons, {date} 0:00 UT',
+    'credit.textures': 'Planet textures',
     'kmc.alt':
       'Interactive 3D view of a simulated sapphire film: aluminium atoms coloured by height and dopant atoms in orange',
     'kmc.hint':
@@ -185,7 +190,7 @@ export const ui = {
     'hero.cvLabel': 'Životopis (PDF)',
     'hero.youtube': 'YouTube kanál',
     'hero.caption':
-      'Polohy planet se počítají přímo ve vašem prohlížeči z keplerovských elementů JPL (Standish & Williams 1992); kometa C/2017 K2 používá dráhové elementy z mé práce SOČ.',
+      'Polohy planet se počítají přímo ve vašem prohlížeči z keplerovských elementů JPL (Standish & Williams 1992). Kometa je ta nejjasnější v den sestavení webu: dráha z databáze malých těles JPL, předpovězená celková jasnost a poloha z JPL Horizons, obnovuje se denně.',
     'hero.captionScale': 'Vzdálenosti jsou stlačené (√r); velikosti těles nejsou v měřítku.',
     'hero.captionLink': 'O projektu efemerid',
     'hero.kmc.link': 'O projektu kMC',
@@ -199,9 +204,9 @@ export const ui = {
     'kmcHero.layers': 'Vrstvy',
     'kmcHero.grid': 'Mřížka',
     'solar.alt':
-      'Interaktivní 3D model Sluneční soustavy: Slunce, osm planet a kometa C/2017 K2 k zobrazenému datu',
+      'Interaktivní 3D model Sluneční soustavy: Slunce, osm planet a nejjasnější kometa dne k zobrazenému datu',
     'solar.hint':
-      'Tažením otáčíte. Z klávesnice: šipky otáčejí, plus a minus přibližují a oddalují, mezerník spouští a zastavuje.',
+      'Tažením otáčíte, kliknutím na Slunce nebo planetu k ní přiletíte. Z klávesnice: šipky otáčejí, plus a minus přibližují a oddalují, mezerník spouští a zastavuje, 0 přiletí ke Slunci a 1 až 8 k planetám, Escape vrátí celkový pohled.',
     'solar.controls': 'Ovládání simulace',
     'solar.play': 'Přehrát',
     'solar.pause': 'Pozastavit',
@@ -213,6 +218,7 @@ export const ui = {
     'solar.date': 'Simulované datum',
     'solar.now': 'Teď',
     'solar.labels': 'Popisky',
+    'solar.back': 'Celkový pohled',
     'solar.zoomIn': 'Přiblížit',
     'solar.zoomOut': 'Oddálit',
     'body.Sun': 'Slunce',
@@ -224,7 +230,11 @@ export const ui = {
     'body.Saturn': 'Saturn',
     'body.Uranus': 'Uran',
     'body.Neptune': 'Neptun',
-    'body.comet': 'C/2017 K2',
+    'comet.title': 'Nejjasnější kometa',
+    'comet.ra': 'Rec.',
+    'comet.dec': 'Dec.',
+    'comet.asOf': 'JPL Horizons, {date} 0:00 UT',
+    'credit.textures': 'Textury planet',
     'kmc.alt':
       'Interaktivní 3D pohled na simulovanou vrstvu safíru: atomy hliníku obarvené podle výšky a atomy dopantu oranžově',
     'kmc.hint':

@@ -1,0 +1,20 @@
+{
+  "name": "C/2024 T5 (ATLAS)",
+  "perihelion_JD": 2461531.747924994,
+  "q_au": 3.840003973432019,
+  "e": 1.002226245945861,
+  "i_deg": 52.38699798919629,
+  "omega_deg": 352.4671091839846,
+  "Omega_deg": 100.6790376165129,
+  "designation": "2024 T5",
+  "epoch_JD": 2461094.5,
+  "date": "2026-12-04",
+  "jd": 2461378.5,
+  "mag": 13.217,
+  "ra_deg": 81.58408,
+  "dec_deg": -11.66268,
+  "constellation": "Lep",
+  "r_au": 4.0668402362,
+  "delta_au": 3.22543647789484,
+  "source": "JPL SBDB Query API (perihelion elements) + JPL Horizons (T-mag, RA/Dec J2000, constellation)"
+}

@@ -44,7 +44,7 @@ const TARGETS = {
   ephemerides: {
     path: '/projects/ephemerides/', // the subpage's own live scene (the hero may show the kMC crystal instead)
     element: '.project__solar',
-    css: '.solar__controls, .solar__hint { display: none !important; }',
+    css: '.solar__controls, .solar__hint, .solar__comet { display: none !important; }',
     ready: `!!document.querySelector('.solar.is-live')`,
     settle: 4000,
     viewport: [1280, 1000],

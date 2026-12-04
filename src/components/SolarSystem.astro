@@ -4,17 +4,54 @@
 import HeroScene from './HeroScene.astro';
 import { useT, type Lang, type UiKey } from '../i18n/ui';
 import { withBase } from '../lib/paths';
+import { typoFor } from '../lib/typo';
+import { constellationName } from '../lib/constellations';
+// Brightest comet of the build day, written by `npm run comet` (scripts/fetch-comet.ts).
+import comet from '../../public/data/comet.json';
 
 interface Props { lang: Lang; /** Sun in the middle (figure) instead of right of the hero text. */ centred?: boolean }
 const { lang, centred = false } = Astro.props;
 const t = useT(lang);
 
-const bodyKeys = ['Sun', 'Mercury', 'Venus', 'EM_Bary', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'comet'];
+const bodyKeys = ['Sun', 'Mercury', 'Venus', 'EM_Bary', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'];
+const cometShort = comet.name.replace(/\s*\(.*\)$/, '');
 const strings = {
   lang,
   play: t('solar.play'),
   pause: t('solar.pause'),
-  names: Object.fromEntries(bodyKeys.map((k) => [k, t(`body.${k}` as UiKey)])),
+  back: t('solar.back'),
+  names: { ...Object.fromEntries(bodyKeys.map((k) => [k, t(`body.${k}` as UiKey)])), comet: cometShort },
+};
+const cometElements = {
+  name: comet.name,
+  perihelion_JD: comet.perihelion_JD,
+  q_au: comet.q_au,
+  e: comet.e,
+  i_deg: comet.i_deg,
+  omega_deg: comet.omega_deg,
+  Omega_deg: comet.Omega_deg,
+};
+
+// Label: build-day values from JPL Horizons; scrubbing the simulated time does not change it.
+const typo = typoFor(lang);
+const nf = (digits: number) =>
+  new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const raH = comet.ra_deg / 15;
+let raHours = Math.floor(raH);
+let raMin = Math.round((raH - raHours) * 600) / 10;
+if (raMin >= 60) { raHours = (raHours + 1) % 24; raMin = 0; }
+const decAbs = Math.round(Math.abs(comet.dec_deg) * 60);
+const minus = '\u2212';
+const cometLabel = {
+  name: comet.name,
+  where: `${constellationName(comet.constellation, lang)} · ${nf(1).format(comet.mag)}\u00a0mag`,
+  ra: `${t('comet.ra')}\u00a0${raHours}h\u00a0${nf(1).format(raMin)}m`,
+  dec: `${t('comet.dec')}\u00a0${comet.dec_deg < 0 ? minus : '+'}${Math.floor(decAbs / 60)}°\u00a0${String(decAbs % 60).padStart(2, '0')}′`,
+  asOf: t('comet.asOf').replace(
+    '{date}',
+    new Intl.DateTimeFormat(lang === 'cs' ? 'cs-CZ' : 'en-GB', { day: 'numeric', month: lang === 'cs' ? 'numeric' : 'short', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(`${comet.date}T00:00:00Z`)),
+  ),
 };
 // Simulated days per second of real time.
 const speeds: [number, UiKey][] = [
@@ -25,11 +62,19 @@ const speeds: [number, UiKey][] = [
 ];
 ---
 
-<div class="solar" data-solar data-centred={centred ? '' : undefined} data-orbits={withBase('/data/orbits.json')} data-strings={JSON.stringify(strings)}>
+<div class="solar" data-solar data-centred={centred ? '' : undefined} data-orbits={withBase('/data/orbits.json')} data-textures={withBase('/media/planets/')} data-comet={JSON.stringify(cometElements)} data-strings={JSON.stringify(strings)}>
   <div class="solar__fallback"><HeroScene lang={lang} /></div>
   <canvas class="solar__canvas" tabindex="0" role="img" aria-label={t('solar.alt')} aria-describedby="solar-hint"></canvas>
   <p id="solar-hint" class="visually-hidden">{t('solar.hint')}</p>
   <div class="solar__labels" data-labels aria-hidden="true"></div>
+
+  <p class="solar__comet">
+    <span class="solar__comet-title">{t('comet.title')}</span>
+    <span class="solar__comet-name">{cometLabel.name}</span>
+    <span>{typo(cometLabel.where)}</span>
+    <span>{cometLabel.ra} · {cometLabel.dec}</span>
+    <span class="solar__comet-date">{cometLabel.asOf}</span>
+  </p>
 
   <div class="solar__controls" data-controls role="group" aria-label={t('solar.controls')} hidden>
     <button type="button" class="solar__btn solar__btn--icon" data-act="play" aria-pressed="false" aria-label={t('solar.play')}>
@@ -42,6 +87,7 @@ const speeds: [number, UiKey][] = [
     <output class="solar__date" data-date aria-label={t('solar.date')}></output>
     <button type="button" class="solar__btn" data-act="now">{t('solar.now')}</button>
     <button type="button" class="solar__btn" data-act="labels" aria-pressed="false">{t('solar.labels')}</button>
+    <button type="button" class="solar__btn solar__btn--back" data-act="back" hidden>← {t('solar.back')}</button>
   </div>
 </div>
 
@@ -73,6 +119,8 @@ const speeds: [number, UiKey][] = [
     width: 100%;
     height: 100%;
     overflow: hidden;
+    /* Deep space: near-black, only a hint of blue towards the edges. */
+    background: radial-gradient(130% 110% at 62% 50%, #020306 0%, #03050b 55%, #060a14 100%);
   }
   .solar__fallback,
   .solar__canvas,
@@ -92,11 +140,39 @@ const speeds: [number, UiKey][] = [
     transition: opacity 600ms var(--ease);
   }
   .solar__canvas:focus-visible { outline-offset: -4px; }
+  .solar.is-pointing .solar__canvas { cursor: pointer; }
   .solar.is-dragging .solar__canvas { cursor: grabbing; }
   .solar.is-live .solar__canvas { opacity: 1; }
   .solar.is-live .solar__fallback { opacity: 0; visibility: hidden; }
 
   .solar__labels { pointer-events: none; }
+
+  .solar__comet {
+    position: absolute;
+    top: var(--s-4);
+    right: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+    margin: 0;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    text-align: right;
+    color: var(--c-dim);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 6px var(--c-night), 0 0 12px var(--c-night);
+    pointer-events: none;
+  }
+  .solar__comet-title {
+    color: var(--c-amber);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .solar__comet-name { color: var(--c-star); }
+  .solar__comet-date { opacity: 0.8; }
   .solar__label {
     position: absolute;
     top: 0;
@@ -154,7 +230,9 @@ const speeds: [number, UiKey][] = [
     font-size: 1rem;
     line-height: 1;
   }
-  .solar__btn[data-act='labels'][aria-pressed='true'] { border-color: var(--c-ice); color: var(--c-ice); }
+  .solar__btn[data-act='labels'][aria-pressed='true'],
+  .solar__btn--back { border-color: var(--c-ice); color: var(--c-ice); }
+  .solar__btn[hidden] { display: none; }
   .solar__btn[aria-pressed='true'] .solar__icon-play,
   .solar__btn[aria-pressed='false'] .solar__icon-pause { display: none; }
   .solar__date {

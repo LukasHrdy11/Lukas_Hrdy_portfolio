@@ -37,6 +37,10 @@ const year = new Date().getFullYear();
 
   <div class="container footer__base">
     <p>© {year} {person.name}</p>
+    <p class="footer__credit">
+      {t('credit.textures')}: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>,
+      <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    </p>
     <LangSwitch lang={lang} page={page} />
     <a href="#main">{t('footer.top')}</a>
   </div>
@@ -91,7 +95,11 @@ const year = new Date().getFullYear();
     font-size: var(--t-sm);
     color: var(--c-dim);
   }
-  .footer__base p { margin-right: auto; }
+  .footer__base p { margin: 0; }
+  .footer__base > p:first-child { margin-right: auto; }
+  .footer__credit { font-size: var(--t-xs); }
+  .footer__credit a { color: var(--c-dim); }
+  .footer__credit a:hover { color: var(--c-star); }
   .footer__base > a { color: var(--c-dim); }
   .footer__base > a:hover { color: var(--c-star); }
 

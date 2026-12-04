@@ -13,6 +13,8 @@
     "cv": "node scripts/build-cv.mjs",
     "og": "node scripts/build-og.mjs",
     "thumbs": "node scripts/build-thumbs.mjs",
+    "textures": "node scripts/build-planet-textures.mjs",
+    "comet": "esbuild scripts/fetch-comet.ts --bundle --platform=node --format=esm --log-level=warning | node --input-type=module",
     "check:ephemeris": "esbuild scripts/check-ephemeris.ts --bundle --platform=node --format=esm --log-level=warning | node --input-type=module"
   },
   "dependencies": {

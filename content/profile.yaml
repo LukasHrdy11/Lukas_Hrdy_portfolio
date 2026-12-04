@@ -183,10 +183,10 @@ featured_projects:
     body:
       cs:
         - "Program z dráhových elementů řeší Keplerovu rovnici a počítá efemeridy: rektascenzi, deklinaci, vzdálenosti od Země a Slunce a elongaci. Zvládá eliptické, parabolické i hyperbolické dráhy, třeba kometu C/2017 K2 (PANSTARRS)."
-        - "Interaktivní Sluneční soustava níže počítá polohy planet stejným principem a kometa C/2017 K2 v ní letí po dráze z mých vstupních dat."
+        - "Interaktivní Sluneční soustava níže počítá polohy planet stejným principem; kometa v ní je ta nejjasnější v den sestavení webu podle dat JPL."
       en:
         - "From orbital elements the program solves Kepler's equation and computes ephemerides: right ascension, declination, distances from Earth and Sun, and elongation. It handles elliptic, parabolic and hyperbolic orbits, e.g. comet C/2017 K2 (PANSTARRS)."
-        - "The interactive Solar System below computes planetary positions on the same principle, and comet C/2017 K2 flies along the orbit from my input data."
+        - "The interactive Solar System below computes planetary positions on the same principle; its comet is the brightest one on the day the site was built, according to JPL data."
     results:
       - { cs: "3. místo v SOČ (fyzika)", en: "3rd place in SOČ (physics)" }
       - { cs: "Eliptické, parabolické i hyperbolické dráhy", en: "Elliptic, parabolic and hyperbolic orbits" }

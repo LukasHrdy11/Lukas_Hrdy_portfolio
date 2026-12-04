@@ -10,7 +10,7 @@ const [W, H] = [1200, 630];
 
 // Only the name, the role and the sky: no header, buttons, caption or simulation controls.
 const CSS = `
-  .header, .hero__actions, .hero__caption, .solar__controls, astro-dev-toolbar { display: none !important; }
+  .header, .hero__actions, .hero__caption, .solar__controls, .solar__comet, astro-dev-toolbar { display: none !important; }
   .hero { min-height: ${H}px !important; }
   .hero__content { padding-block: 11rem 0 !important; }
 `;
