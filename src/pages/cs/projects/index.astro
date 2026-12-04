@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Projects from '../../../components/Projects.astro';
+import { ui } from '../../../i18n/ui';
+---
+
+<Base lang="cs" title={ui.cs['projects.title']}>
+  <Projects lang="cs" all />
+</Base>

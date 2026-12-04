@@ -5,7 +5,14 @@ import { onWeb, profile } from '../lib/profile';
 
 // Every page exists in both languages; each URL lists its language twins (hreflang).
 export const GET: APIRoute = ({ site }) => {
-  const pages = ['/', ...onWeb(profile.featured_projects).map((p) => `/projects/${p.slug}/`)];
+  const pages = [
+    '/',
+    '/projects/',
+    ...onWeb(profile.featured_projects).map((p) => `/projects/${p.slug}/`),
+    '/experience/',
+    '/outreach/',
+    '/skills/',
+  ];
   const abs = (lang: (typeof LANGS)[number], page: string) => new URL(localPath(lang, page), site).href;
   const urls = pages.flatMap((page) =>
     LANGS.map((lang) => {

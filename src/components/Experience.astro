@@ -13,11 +13,11 @@ const t = useT(lang);
 const featured = new Set(profile.featured_projects.map((p) => p.slug));
 const others = new Set(profile.other_projects.map((p) => p.slug));
 
-// Featured projects have their own page; the others are anchors in the project list.
+// Featured projects have their own page; the others are anchors on the /projects/ page.
 function projectHref(slug?: string): string | undefined {
   if (!slug) return undefined;
   if (featured.has(slug)) return localPath(lang, `/projects/${slug}/`);
-  if (others.has(slug)) return `${localPath(lang)}#project-${slug}`;
+  if (others.has(slug)) return `${localPath(lang, '/projects/')}#project-${slug}`;
   return undefined;
 }
 
@@ -32,14 +32,19 @@ const toEntry = (item: TimelineItem): Entry => ({
 });
 ---
 
-<Section id="experience" title={t('experience.title')}>
-  <h3 class="sub">{t('experience.research')}</h3>
+<Section id="experience" title={t('experience.title')} page>
+  <h2 class="sub">{t('experience.research')}</h2>
   <EntryList entries={onWeb(profile.experience).map(toEntry)} />
-  <h3 class="sub sub--next">{t('experience.education')}</h3>
+  <h2 class="sub sub--next">{t('experience.education')}</h2>
   <EntryList entries={onWeb(profile.education).map(toEntry)} />
+  <h2 class="sub sub--next">{t('experience.stays')}</h2>
+  <ul class="stays">
+    {profile.language_stays.map((s) => <li>{loc(s, lang)}</li>)}
+  </ul>
 </Section>
 
 <style>
   .sub { margin-bottom: var(--s-5); font-size: var(--t-h3); }
   .sub--next { margin-top: var(--s-8); }
+  .stays { display: grid; gap: var(--s-3); max-width: var(--measure); color: var(--c-dim); font-size: var(--t-sm); }
 </style>

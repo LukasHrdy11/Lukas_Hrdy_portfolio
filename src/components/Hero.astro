@@ -13,7 +13,7 @@ const { person, links } = profile;
 
 // "Role · fields" in the YAML → the role and the fields on separate lines.
 const [role, ...fields] = loc(person.headline, lang).split(' · ');
-const github = links.find((l) => l.id === 'github');
+const youtube = links.find((l) => l.id === 'youtube');
 const cv = cvUrl(lang);
 const typo = typoFor(lang);
 ---
@@ -30,9 +30,9 @@ const typo = typoFor(lang);
       {fields.length > 0 && <p class="hero__fields">{fields.join(', ')}</p>}
       <p class="hero__tagline">{loc(person.tagline, lang)}</p>
       <div class="hero__actions">
-        <a class="button" href={`${localPath(lang)}#projects`}>{t('hero.projects')}</a>
-        {cv && <a class="button button--quiet" href={cv}>{t('hero.cv')}</a>}
-        {github && <a class="button button--quiet" href={github.url} rel="me">{github.label}</a>}
+        <a class="button" href={localPath(lang, '/projects/')}>{t('hero.projects')}</a>
+        {cv && <a class="button button--quiet" href={cv} aria-label={t('hero.cvLabel')}>{t('hero.cv')}</a>}
+        {youtube && <a class="button button--quiet" href={youtube.url} rel="me">{t('hero.youtube')}</a>}
       </div>
     </div>
     <p class="hero__caption">

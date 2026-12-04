@@ -25,8 +25,8 @@ person:
     cs: "Student fyziky na MFF UK · výpočetní fyzika, astrofyzika a simulace"
     en: "Physics student at Charles University · computational physics, astrophysics & simulations"
   tagline:
-    cs: "Píšu simulace růstu krystalů, řeším Schrödingerovu rovnici numericky a ve volném čase učím lidi koukat na oblohu."
-    en: "I write crystal-growth simulations, solve the Schrödinger equation numerically, and in my free time teach people to look at the sky."
+    cs: "Fyziku rád dělám a bavím se o ní."
+    en: "I like doing Physics and talking about it."   # capital P = Lukáš's explicit choice
 
 links:
   - { id: github,  label: "GitHub",  url: "https://github.com/LukasHrdy11" }
@@ -39,17 +39,20 @@ about:
     kde se fyzika potkává s programováním: kinetické Monte Carlo simulace růstu tenkých
     vrstev, numerické řešení kvantově mechanických úloh a zpracování astronomických dat.
     Od střední školy jsem prošel stážemi na Astronomickém ústavu a Fyzikálním ústavu
-    AV ČR. K vědě patří i její sdílení: vedl jsem astronomický kroužek, natáčel
-    popularizační přednášky a každé léto jezdím jako vedoucí na astronomický tábor.
+    AV ČR. Jsem přesvědčen, že věda, aby mohla růst, musí být předávána nezaujatě
+    a maximálně objektivně, ale také s nadšením a radostí, proto pravidelně přednáším
+    na hvězdárnách o tom, co mě baví nejvíce.
   en: >-
     I study physics at the Faculty of Mathematics and Physics, Charles University (Prague).
     I enjoy the place where physics meets programming: kinetic Monte Carlo simulations of
     thin-film growth, numerical solutions of quantum-mechanical problems, and astronomical
     data processing. Since secondary school I have done research internships at the
     Astronomical Institute and the Institute of Physics of the Czech Academy of Sciences.
-    Sharing science matters to me too: I ran an astronomy club, recorded public lectures,
-    and every summer I work as a leader at an astronomy camp.
+    I believe that for science to grow, it has to be passed on impartially and as
+    objectively as possible, but also with enthusiasm and joy, which is why I regularly
+    give talks at observatories about what I enjoy most.
 
+# `interests` se momentálně nezobrazuje na webu ani v CV (ponecháno pro případ potřeby).
 interests:
   - { cs: "Výpočetní fyzika a simulace", en: "Computational physics & simulations" }
   - { cs: "Fyzika povrchů a tenkých vrstev", en: "Surface & thin-film physics" }
@@ -74,8 +77,8 @@ featured_projects:
     supervisor: "doc. RNDr. Pavel Kocán, Ph.D."
     tags: [Python, Numba, kMC, "thin films", "PLD"]
     summary:
-      cs: "Simulace růstu tenkých vrstev safíru (α-Al₂O₃) pulzní laserovou depozicí na úrovni jednotlivých atomů, včetně příměsí s laditelnými energiemi."
-      en: "Atom-by-atom simulation of sapphire (α-Al₂O₃) thin-film growth by pulsed laser deposition, including dopants with tunable energetics."
+      cs: "Simulace růstu tenkých vrstev safíru (α-Al₂O₃) pulzní laserovou depozicí na úrovni jednotlivých atomů, včetně dopantů."
+      en: "Atom-by-atom simulation of sapphire (α-Al₂O₃) thin-film growth by pulsed laser deposition, including dopants."
     body:
       cs:
         - "Napsal jsem kinetickou Monte Carlo simulaci růstu safíru (korundu) při pulzní laserové depozici (PLD) na zkosené hexagonální mřížce s implicitní kyslíkovou podmřížkou. Simulace běží jako automatizovaná pipeline: simulace → strukturní vyhodnocení (koordinace, obsazenost) → grafy pokrytí v čase a 3D export."
@@ -94,6 +97,37 @@ featured_projects:
       en: "The energetic parameters are not yet derived from measurement (no experimental data are available), so it is the trends that are physically meaningful, not the absolute numbers."
     visualization: kmc-crystal          # data: /data/kmc-t10-crystal.json
     links: []                           # repozitář je soukromý
+    cv: true
+
+  - slug: afm-stm
+    title:
+      cs: "Interaktivní simulace STM a FM-AFM"
+      en: "Interactive STM & FM-AFM simulation"
+    period: "09/2026"
+    org:
+      cs: "Letní studentský projekt KFPP 2026, MFF UK"
+      en: "KFPP Summer Student Project 2026, Charles University"
+    supervisor: "doc. RNDr. Pavel Kocán, Ph.D."
+    tags: [Python, Pyodide, JupyterLite, "control loops", "SPM"]
+    summary:
+      cs: "Výuková simulace zpětnovazební smyčky rastrovacího tunelového mikroskopu a mikroskopu atomárních sil, ovládaná posuvníky přímo v prohlížeči."
+      en: "A teaching simulation of the feedback loop of a scanning tunnelling microscope and an atomic force microscope, controlled with sliders directly in the browser."
+    body:
+      cs:
+        - "Simulace zpětnovazební smyčky STM (režim konstantního proudu) a frekvenčně modulovaného AFM (qPlus senzor). Místo úprav kódu se ovládá posuvníky: P / I / PI regulátor, různé povrchy, šum škálovaný z naměřených hodnot, režim konstantního proudu vs. konstantní výšky."
+        - "AFM část počítá sílu F(d) a posun frekvence Δf(d) se stabilní větví, rezonanci a fázi, včetně ztráty stability za minimem Δf. Kombinovaný režim STM + AFM s jedním oscilujícím vodivým hrotem."
+        - "Python běží přímo v prohlížeči (JupyterLite / Pyodide), rozhraní je česky i anglicky a ke každému parametru je uvedeno, odkud jeho hodnota pochází."
+      en:
+        - "A simulation of the feedback loop of an STM (constant-current mode) and a frequency-modulation AFM (qPlus sensor). It is controlled with sliders instead of code edits: P / I / PI controller, different surfaces, noise scaled from measured values, constant-current vs. constant-height mode."
+        - "The AFM part computes the force F(d) and the frequency shift Δf(d) with the stable branch, resonance and phase, including the loss of stability beyond the Δf minimum. A combined STM + AFM mode uses one oscillating conducting tip."
+        - "Python runs directly in the browser (JupyterLite / Pyodide); the interface is in Czech and English and every parameter states where its value comes from."
+    results:
+      - { cs: "Veřejné interaktivní demo běžící v prohlížeči", en: "Public interactive demo running in the browser" }
+      - { cs: "Testy ověřující fyziku i shodu panelů s dávkovými skripty", en: "Tests checking the physics and that the panels match the batch scripts" }
+    visualization: stm-tip-animation
+    links:
+      - { label: { cs: "Spustit demo", en: "Launch the demo" }, url: "https://lukashrdy11.github.io/afm-stm-demo/", primary: true }
+      - { label: { cs: "Zdrojový kód", en: "Source code" }, url: "https://github.com/LukasHrdy11/afm-stm-demo" }
     cv: true
 
   - slug: deuteron
@@ -128,37 +162,6 @@ featured_projects:
       - { cs: "Poloměr (rms) ≈ 1,92 fm (experiment 1,97 fm), kvadrupólový moment Q ≈ 0,274 fm² (experiment 0,286 fm²)", en: "RMS radius ≈ 1.92 fm (experiment 1.97 fm), quadrupole moment Q ≈ 0.274 fm² (experiment 0.286 fm²)" }
     visualization: deuteron-wavefunction   # data: /data/deuteron.json
     links: []
-    cv: true
-
-  - slug: afm-stm
-    title:
-      cs: "Interaktivní simulace STM a FM-AFM"
-      en: "Interactive STM & FM-AFM simulation"
-    period: "09/2026"
-    org:
-      cs: "Letní studentský projekt KFPP 2026, MFF UK"
-      en: "KFPP Summer Student Project 2026, Charles University"
-    supervisor: "doc. RNDr. Pavel Kocán, Ph.D."
-    tags: [Python, Pyodide, JupyterLite, "control loops", "SPM"]
-    summary:
-      cs: "Výuková simulace zpětnovazební smyčky rastrovacího tunelového mikroskopu a mikroskopu atomárních sil, ovládaná posuvníky přímo v prohlížeči."
-      en: "A teaching simulation of the feedback loop of a scanning tunnelling microscope and an atomic force microscope, controlled with sliders directly in the browser."
-    body:
-      cs:
-        - "Simulace zpětnovazební smyčky STM (režim konstantního proudu) a frekvenčně modulovaného AFM (qPlus senzor). Místo úprav kódu se ovládá posuvníky: P / I / PI regulátor, různé povrchy, šum škálovaný z naměřených hodnot, režim konstantního proudu vs. konstantní výšky."
-        - "AFM část počítá sílu F(d) a posun frekvence Δf(d) se stabilní větví, rezonanci a fázi, včetně ztráty stability za minimem Δf. Kombinovaný režim STM + AFM s jedním oscilujícím vodivým hrotem."
-        - "Python běží přímo v prohlížeči (JupyterLite / Pyodide), rozhraní je česky i anglicky a ke každému parametru je uvedeno, odkud jeho hodnota pochází."
-      en:
-        - "A simulation of the feedback loop of an STM (constant-current mode) and a frequency-modulation AFM (qPlus sensor). It is controlled with sliders instead of code edits: P / I / PI controller, different surfaces, noise scaled from measured values, constant-current vs. constant-height mode."
-        - "The AFM part computes the force F(d) and the frequency shift Δf(d) with the stable branch, resonance and phase, including the loss of stability beyond the Δf minimum. A combined STM + AFM mode uses one oscillating conducting tip."
-        - "Python runs directly in the browser (JupyterLite / Pyodide); the interface is in Czech and English and every parameter states where its value comes from."
-    results:
-      - { cs: "Veřejné interaktivní demo běžící v prohlížeči", en: "Public interactive demo running in the browser" }
-      - { cs: "Testy ověřující fyziku i shodu panelů s dávkovými skripty", en: "Tests checking the physics and that the panels match the batch scripts" }
-    visualization: stm-tip-animation
-    links:
-      - { label: { cs: "Spustit demo", en: "Launch the demo" }, url: "https://lukashrdy11.github.io/afm-stm-demo/", primary: true }
-      - { label: { cs: "Zdrojový kód", en: "Source code" }, url: "https://github.com/LukasHrdy11/afm-stm-demo" }
     cv: true
 
   - slug: ephemerides
@@ -285,8 +288,13 @@ outreach:
     - { period: "2024", title: { cs: "Prezentace na akci Zvaž vědu! (Brno)", en: "Talk at “Zvaž vědu!” (Brno)" }, detail: { cs: "SOČ, Astronomická olympiáda a Otevřená věda", en: "SOČ, the Astronomy Olympiad and Open Science" } }
   videos:
     # youtube_id = 11 znaků z adresy youtube.com/watch?v=XXXXXXXXXXX
-    - { title: "Černé díry", youtube_id: "TY1Vo4Q_p3Y" }
-    - { title: "Novinky v astronomii a fyzice za rok 2025", youtube_id: "0Ul1NaCgEdI" }
+    # venue, date = kde a kdy přednáška byla (zobrazí se pod názvem)
+    # crop: true   = mírně oříznout náhled zprava dole (skryje logo v rohu náhledu)
+    # framed: true = náhled na YouTube je sám screenshot s černým okrajem a časem v rohu → ořízne okraj
+    - { title: "Problémy současné kosmologie", youtube_id: "mHBBkEn1YzM", venue: "Hvězdárna Zlín", date: "16. 11. 2026" }
+    - { title: "Na vlnách časoprostoru", youtube_id: "yqYEw3zkAfA", venue: "Hvězdárna Ďáblice", date: "15. 4. 2026", crop: true }
+    - { title: "Novinky v astronomii a fyzice za rok 2025", youtube_id: "0Ul1NaCgEdI", venue: "Hvězdárna Zlín", date: "23. 2. 2026", framed: true }
+    - { title: "Černé díry", youtube_id: "TY1Vo4Q_p3Y", venue: "Hvězdárna Zlín", date: "3. 3. 2025" }
   astrocamp_lightcurve:
     data: "/data/light-curves.json"
     show: drak          # FU Dra, noc 2.–3. 7. 2025

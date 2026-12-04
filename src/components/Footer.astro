@@ -1,8 +1,8 @@
 ---
 import LangSwitch from './LangSwitch.astro';
 import { useT, type Lang } from '../i18n/ui';
-import { cvUrl } from '../lib/cv';
 import { onWeb, profile } from '../lib/profile';
+import { typoFor } from '../lib/typo';
 
 interface Props { lang: Lang; page?: string }
 const { lang, page } = Astro.props;
@@ -14,10 +14,7 @@ const { person } = profile;
 const reverse = (s: string) => [...s].reverse().join('');
 const [user, domain] = person.email.split('@');
 
-const cvs = [
-  { url: cvUrl('en'), label: t('contact.cvEn') },
-  { url: cvUrl('cs'), label: t('contact.cvCs') },
-].filter((cv) => cv.url);
+const typo = typoFor(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -26,7 +23,7 @@ const year = new Date().getFullYear();
     <h2 id="contact-title" class="footer__title">{t('contact.title')}</h2>
 
     <div class="footer__body">
-      <p class="footer__lead">{t('contact.lead')}</p>
+      <p class="footer__lead">{typo(t('contact.talk'))} {typo(t('contact.lead'))}</p>
       <p class="footer__email">
         <a data-email-user={reverse(user)} data-email-domain={reverse(domain)} hidden></a>
         <noscript>{t('contact.emailNoJs')}</noscript>
@@ -34,7 +31,6 @@ const year = new Date().getFullYear();
 
       <ul class="footer__links">
         {onWeb(profile.links).map((link) => <li><a href={link.url} rel="me">{link.label}</a></li>)}
-        {cvs.map((cv) => <li><a href={cv.url}>{cv.label}</a></li>)}
       </ul>
     </div>
   </div>

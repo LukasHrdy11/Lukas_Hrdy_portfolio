@@ -19,7 +19,7 @@ const interactive = ['kmc-crystal', 'deuteron-wavefunction', 'stm-tip-animation'
 
 <Base lang={lang} title={loc(p.title, lang)} description={loc(p.summary, lang)}>
   <article class="container project">
-    <p class="project__back"><a href={`${localPath(lang)}#projects`}>{t('project.back')}</a></p>
+    <p class="project__back"><a href={localPath(lang, '/projects/')}>{t('project.back')}</a></p>
 
     <header class="project__head">
       <h1>{loc(p.title, lang)}</h1>

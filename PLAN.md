@@ -14,11 +14,17 @@
 | 3 Project visualizations (3a kMC ⏸, 3b rest) | ✅ done 2026-11-14 | `KmcCrystal` (three.js), `DeuteronChart`, `StmTip`, `LightCurve` (+ `src/scripts/*`, shared `chart.ts`; d3 submodules `d3-array d3-scale d3-shape` only). Ephemerides subpage keeps its static `VizGlyph` (hero is its visualization). YouTube lite embeds live in `Outreach.astro` |
 | 4 CV generator (YAML → 2 PDFs) + CI | ✅ done 2026-11-15 | `scripts/build-cv.mjs` + `cv/template.tex` → `public/cv/*.pdf` (gitignored, built in CI after a TeX Live install). 10 pt instead of the reference 11 pt so EN fits 2 pages; the build fails if a PDF exceeds 2 pages. Project `cv: false` drops only its summary in the CV. CV link in the header via `src/lib/cv.ts` |
 | 5 Polish, a11y, SEO, final review | ✅ done 2026-11-15 | OG/Twitter meta, `public/og.jpg` (re-render with `npm run og`: headless Chrome on the dev server), favicon, `sitemap.xml` + `robots.txt` endpoints, hreflang + x-default, Person JSON-LD, font preload, `typoFor`/`bindUnits` in `src/lib/typo.ts`. Audited at 360/768/1280 px (overflow, contrast, names, CLS, reduced motion) |
+| 6 Redesign: content + multi-page structure (§10.1) | ✅ done 2026-12-04 | New pages `/projects/`, `/experience/`, `/outreach/`, `/skills/` (+ `/cs/`) render existing section components with `<Section page>` (h1). Shared `ProjectCard.astro` (home grid + `/projects/` rows). `/projects/` = featured then other projects, both in YAML order. Header nav marks the current page (`aria-current`). Videos: YAML `venue`, `date`, `crop` (logo crop), `framed` (screenshot-style thumbnail: maxres image, border pushed out, corner vignette hides the baked-in duration). Language stays moved to `/experience/`. `og.jpg` re-rendered |
+| 7 Redesign: project previews + STM Si(111)-7×7 (§10.2) | ⬜ todo | |
+| 8 Redesign: hero alternates with the kMC crystal (§10.3) | ⬜ todo | |
+| 9 Redesign: auto brightest comet + realistic Solar System (§10.4) | ⬜ todo | |
 
 Feedback log (Lukáš's review comments that change the plan go here):
 - 2026-11-14: the deuteron internship was at the Institute of Physics (Fyzikální ústav AV ČR), not the Nuclear Physics Institute — fixed in `content/profile.yaml`.
 - 2026-11-14 (phase 2 review): from now on every phase must be self-checked in the browser with Claude in Chrome before the ⏸ message (protocol step 3); the earlier "no screenshots" rule is dropped.
 - 2026-11-15: IWAA workshops moved from Experience to Awards, the TU Chemnitz practical course to language stays, CCD photometry to Skills (web and CV, single YAML source).
+- 2026-12-04 (redesign grilling session): the site becomes multi-page and gets the phases 6–9 below. **§10 overrides §6 (page map, hero, YouTube) and §9 wherever they conflict.**
+- 2026-12-04 (phase 6 review): `/projects/` is NOT sorted chronologically — featured projects first, then the other projects in their YAML order. The video „Novinky v astronomii a fyzice za rok 2025“ (`0Ul1NaCgEdI`, Hvězdárna Zlín, 23. 2. 2026) stays (4 videos, newest first).
 - 2026-11-14: Lukáš asked whether a live interactive simulation is possible; a small in-browser kMC (clearly labelled as a simplified model) was offered as an optional addition to phase 3 — not decided, ask before building.
 
 ---
@@ -177,3 +183,76 @@ Feature thumbnails on the main-page cards may be static images rendered from the
 ## 9. Out of scope
 
 Blog, CMS, contact form, analytics, comments, publishing the private projects' code, JPL-comparison chart for the ephemerides, visualizations for Starchip / variable-star atlas.
+
+## 10. Redesign 2026-12 (phases 6–9) — decided with Lukáš on 2026-12-04
+
+Everything here was decided with Lukáš; do not re-litigate. One phase per session, each ends with `⏸ FÁZE N HOTOVÁ …` (§0). Texts quoted in Czech/English below are final wording — put them into `content/profile.yaml` / `src/i18n/ui.ts` exactly (apply the CS typography helper).
+
+### 10.1 Phase 6 — content + multi-page structure
+
+**Information architecture**
+- **Main page `/` and `/cs/`**, in this order: Hero → About → Projects (only the 4 featured) → Awards → Contact.
+- **New standalone pages** (EN + `/cs/…`, same layout/header/footer, add to `sitemap.xml`):
+  - `/projects/` — **all** projects (featured + the former "other" ones: SST-1M, variable-stars atlas, StarChip, clinical AI), **chronologically newest first, no featured/other split**. Featured ones link to their existing subpage `/projects/<slug>/`; the others have no subpage (text + optional enlargeable image, e.g. SST-1M figure, keep the zoom dialog). Keep the `project-<slug>` anchors working for experience links.
+  - `/experience/` — current Experience timeline + education + language stays.
+  - `/outreach/` — the 3 videos + activities list + astro-camp light curve.
+  - `/skills/` — skills + languages.
+- The "Other projects" block disappears from the main page (it lives only on `/projects/`). Experience, Outreach, Skills sections disappear from the main page.
+- **Header nav** contains only what is *not* on the main page, left to right: **Projects · Experience · Outreach · Skills** (CS: Projekty · Zkušenosti · Popularizace · Dovednosti) + EN/CS switch. Projects appears both on the main page and in the nav — intended. The **CV link is removed from the header** (it is in the hero). The name on the left links home. Language switch must map each new page to its counterpart.
+
+**Content changes (YAML single source → affects web and CV)**
+- Featured project order: **kMC → afm-stm → deuteron → ephemerides** (reorder `featured_projects` in YAML; CV order changes too — approved).
+- kMC summary: CS „Simulace růstu tenkých vrstev safíru (α-Al₂O₃) pulzní laserovou depozicí na úrovni jednotlivých atomů, včetně dopantů.“ / EN “Atom-by-atom simulation of sapphire (α-Al₂O₃) thin-film growth by pulsed laser deposition, including dopants.” (web + CV).
+- `person.tagline`: CS **„Fyziku rád dělám a bavím se o ní.“** / EN **“I like doing Physics and talking about it.”** (capital P is Lukáš's explicit choice — keep it).
+- `about`: replace the last sentence („K vědě patří i její sdílení: …“ / “Sharing science matters to me too: …”) with
+  CS: „Jsem přesvědčen, že věda, aby mohla růst, musí být předávána nezaujatě a maximálně objektivně, ale také s nadšením a radostí, proto pravidelně přednáším na hvězdárnách o tom, co mě baví nejvíce.“
+  EN: “I believe that for science to grow, it has to be passed on impartially and as objectively as possible, but also with enthusiasm and joy, which is why I regularly give talks at observatories about what I enjoy most.”
+  (Lukáš chose "na hvězdárnách" without naming which — don't name Prague/Zlín. Do **not** add a Ďáblice item to outreach.)
+- **Research interests chips removed from the web only** (About section). CV unchanged — keep `interests` in YAML if the CV uses it.
+
+**Hero**
+- Buttons: **Projects** (→ `/projects/` page, CS „Projekty“) · **CV** (CS „Životopis“, PDF in page language) · **YouTube channel** (CS „YouTube kanál“, link `youtube` from YAML) — GitHub button removed from the hero.
+- Keep the hero caption (bottom left) — Lukáš likes it. Remove the **+/− zoom buttons** of the Solar System (wheel/pinch zoom stays). The caption's comet sentence will change in phase 9; in phase 6 leave it.
+
+**Contact (footer / contact section)**
+- Add above the e-mail: CS „V případě zájmu o popularizační přednášku mě neváhejte kontaktovat.“ / EN “If you'd like me to give a popular-science talk, feel free to get in touch.”
+- Keep: obfuscated e-mail, GitHub, YouTube. **Remove the CV PDF links from the footer/contact.**
+
+**Videos** (`outreach.videos`, order newest first; titles fetched from YouTube oEmbed on 2026-12-04):
+1. „Problémy současné kosmologie“ — `mHBBkEn1YzM` (Hvězdárna Zlín, 16. 11. 2026) — replaces „Novinky v astronomii a fyzice za rok 2025“ (`0Ul1NaCgEdI`, remove).
+2. „Na vlnách časoprostoru“ — `yqYEw3zkAfA` (Hvězdárna Ďáblice, 15. 4. 2026) — new.
+3. „Černé díry“ — `TY1Vo4Q_p3Y` (Hvězdárna Zlín, 3. 3. 2025).
+- One or more YouTube thumbnails show a **Gemini logo in the bottom-right corner** — hide it by a CSS crop (slight `scale` + `object-position: left top`, `overflow: hidden` on the frame). Check in Chrome which thumbnails have it and that the crop does not make the thumbnail look worse (play button stays centred). If a crop can't hide it cleanly, tell Lukáš.
+
+Done when: all pages EN + CS render, nav/lang switch correct on every page, sitemap lists new pages, CV still ≤ 2 pages, `npm run build` + `BASE_PATH=/Lukas_Hrdy_portfolio/ npm run build` pass, Chrome check desktop + 360 px.
+
+### 10.2 Phase 7 — project previews + STM visualization
+
+- Lukáš finds the current previews (`VizGlyph` drawings) too simple/generic. Don't overthink the card layout — the point is **richer images**: replace the glyphs with **real snapshots of the site's own visualizations** (kMC crystal render, deuteron u/w chart, STM image from the new viz below, Solar System orbits + comet), rendered by a script with headless Chrome against the dev server (same approach as `npm run og`; e.g. `npm run thumbs` → `public/media/thumbs/*.webp`, committed). Reasonable size (≤ ~80 KB each), `width`/`height` set, lazy.
+- Card styling: keep it calm and editorial (thin rules, mono metadata, figure-like image with a short caption), consistent between the main page and `/projects/`.
+- Other projects: SST-1M uses its existing figure. **Variable-stars atlas, StarChip, clinical AI stay text-only** — there is no data/image for them (note: `light-curves.json` is astro-camp data, not the atlas — do not use it for the atlas). Don't invent images.
+- **New STM visualization (replaces the "childish" tip animation in `StmTip.astro` / `stm-tip.ts`):** a constant-current STM image of **Si(111)-7×7** builds up line by line (raster scan) using a simplified **DAS model** (12 adatoms per unit cell, corner holes, faulted vs. unfaulted half slightly different apparent height), realistic STM colour map (dark → gold). Beside it: height profile of the current scan line with the tip. Keep the P and I sliders so a badly tuned controller visibly smears/overshoots in the image. Label: CS „Zjednodušený model povrchu Si(111)-7×7 (DAS) – ilustrace; plná simulace v demu.“ / EN “Simplified Si(111)-7×7 surface (DAS model) — illustration; full simulation in the demo.” It is an **illustration**, not output of Lukáš's demo (YAML doesn't say the demo simulates Si 7×7). Keep the primary demo button. Reduced motion → static finished image.
+
+### 10.3 Phase 8 — hero alternates with the kMC crystal
+
+- On every page load the hero shows **randomly (50/50, not persisted)** either the Solar System or the **kMC crystal growth**. Load only the chosen scene's code/data (both lazy).
+- Crystal hero: run `e_es_dop0.6` (clustering dopants), slow auto-rotation, growth animated 100 → 1000 deposited layers, then loop. Caption bottom-left in the same style as the Solar System caption, linking to the kMC subpage (keep the kMC caveat short/visible).
+- Unobtrusive **pause/play** button. When paused, after ~1 s these controls fade in (fade out again on play):
+  - **Layers** slider 100 → 1000 (manual growth),
+  - **Grid size** slider: visible crop **48×48 (max, the data's crop) down to ~16×16** — Lukáš wanted 60×60 but the data is 48×48; he chose to keep 48 as the max,
+  - **Dopants** toggle (dopants only).
+- Reuse the existing kMC code (`src/scripts/kmc-crystal.ts`, `src/lib/kmc.ts`) rather than duplicating it.
+- Mobile: same behaviour (scene below text). Reduced motion → static frame, no autoplay. WebGL unavailable → static fallback.
+
+### 10.4 Phase 9 — automatic brightest comet + realistic Solar System
+
+**Comet (replaces C/2017 K2)**
+- Static site → done at build time. Deploy workflow gets a **daily `schedule` cron** (keep push + manual triggers). A build step script (e.g. `scripts/fetch-comet.mjs`, run before `astro build`) queries **JPL SBDB Query API** for comets near perihelion / candidate bright comets, then **JPL Horizons API** for each candidate's ephemeris for today: total magnitude (T-mag), RA/Dec (J2000) and constellation. Pick the brightest; write `public/data/comet.json` (orbital elements + label data + date). If JPL fails, **don't fail the build**: keep the last committed `comet.json`. Elliptic and hyperbolic orbits must both work in `ephemeris.ts` (add the elliptic/parabolic-safe branch; add checks to `npm run check:ephemeris`).
+- Label **top-right of the scene**: name · constellation (in page language) · magnitude as a plain number + unit (e.g. „8,4 mag“, no "pred."/"předp.") · **„Rec.“** and **„Dec.“** (not α/δ) · date of the computation. It shows build-date values; scrubbing sim time moves the comet but doesn't change the label.
+- Update the hero caption text about the comet (no longer the SOČ comet). Removing K2 is approved.
+
+**Realistic look (first draft, Lukáš will iterate)**
+- Darker, less washed-out scene; planets like through a telescope, especially **Jupiter, Saturn and the Sun**. Use textures from **Solar System Scope (CC BY 4.0)** — add attribution (caption or footer), WebP, ~2k for Sun/Jupiter/Saturn, smaller for others, lazy-loaded after the scene starts. Saturn with textured rings, Sun with granulation/limb darkening and restrained glow, day/night lighting from the Sun, thinner/fainter orbit lines, subtler starfield. Stylised sizes (slightly larger) and √r distances stay.
+- **Click/tap a planet → smooth camera fly-to** to see the detail; Esc / a "back" button returns to the overview.
+- Look up real telescope images/references online for inspiration and **visually compare the result in Chrome** after each iteration.
+- Keep performance targets of §6.1.

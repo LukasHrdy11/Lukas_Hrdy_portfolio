@@ -56,7 +56,7 @@ export interface Profile {
   awards: { date: string; title: L; detail?: L; web?: boolean }[];
   outreach: {
     items: { period: string; title: L; detail?: L; web?: boolean }[];
-    videos: { title: string; youtube_id?: string }[];
+    videos: { title: string; youtube_id?: string; venue?: string; date?: string; crop?: boolean; framed?: boolean }[];
     astrocamp_lightcurve: { data: string; show: string; caption: L };
   };
   skills: { area: L; items: Localized }[];

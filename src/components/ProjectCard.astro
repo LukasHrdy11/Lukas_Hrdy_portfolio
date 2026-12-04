@@ -1,0 +1,113 @@
+---
+// One project, used on the home page (featured grid) and on /projects/ (full list).
+// Featured projects link to their subpage and show a preview of their visualization;
+// the others have no subpage and show their figure (if any), which opens in the zoom dialog.
+import VizGlyph from './VizGlyph.astro';
+import { useT, type Lang } from '../i18n/ui';
+import { localPath, withBase } from '../lib/paths';
+import type { FeaturedProject, OtherProject } from '../lib/profile';
+import { loc } from '../lib/typo';
+
+interface Props {
+  lang: Lang;
+  project: FeaturedProject | OtherProject;
+  featured: boolean;
+  /** "card": stacked (home grid); "row": text beside the preview (full list). */
+  layout?: 'card' | 'row';
+}
+const { lang, project: p, featured, layout = 'card' } = Astro.props;
+const t = useT(lang);
+const href = featured ? localPath(lang, `/projects/${p.slug}/`) : undefined;
+const viz = featured ? (p as FeaturedProject).visualization : undefined;
+const image = featured ? undefined : (p as OtherProject).image;
+const Title = layout === 'row' ? 'h2' : 'h3';
+---
+
+<article
+  id={`project-${p.slug}`}
+  class:list={['pcard', `pcard--${layout}`, { 'pcard--link': href, 'pcard--has-preview': viz || image }]}
+>
+  {viz && <div class="pcard__preview"><VizGlyph kind={viz} /></div>}
+  {
+    image && (
+      <a class="pcard__figure" href={withBase(image.src)} data-zoom aria-label={t('projects.enlarge')}>
+        <img src={withBase(image.src)} alt={loc(image.alt, lang)} width={image.width} height={image.height} loading="lazy" decoding="async" />
+      </a>
+    )
+  }
+  <div class="pcard__text">
+    <Title class="pcard__title">{href ? <a href={href}>{loc(p.title, lang)}</a> : loc(p.title, lang)}</Title>
+    <p class="pcard__meta">
+      <span class="mono">{p.period.trim()}</span>
+      <span>{loc(p.org, lang)}</span>
+    </p>
+    <p class="pcard__summary">{loc(p.summary, lang)}</p>
+    <ul class="pcard__tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+  </div>
+</article>
+
+<style>
+  .pcard {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    scroll-margin-top: calc(var(--header-h) + var(--s-5));
+  }
+  .pcard__preview {
+    padding: var(--s-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    background: var(--c-deep);
+    transition: border-color var(--dur) var(--ease);
+  }
+  .pcard--link:hover .pcard__preview,
+  .pcard--link:focus-within .pcard__preview { border-color: var(--c-ice); }
+
+  .pcard__title { font-size: var(--t-h3); }
+  .pcard__title a { color: var(--c-star); text-decoration: none; }
+  /* The whole card is the link target. */
+  .pcard__title a::after { content: ''; position: absolute; inset: 0; }
+  .pcard--link:hover .pcard__title a { color: var(--c-ice); }
+
+  .pcard__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s-3);
+    margin-top: var(--s-2);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    color: var(--c-dim);
+  }
+  .pcard__meta .mono { font-size: var(--t-xs); }
+  .pcard__summary { margin-top: var(--s-3); max-width: var(--measure); }
+  .pcard__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-4);
+    margin-top: var(--s-3);
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    color: var(--c-dim);
+  }
+
+  .pcard__figure {
+    display: block;
+    max-width: 22rem;
+    padding: var(--s-2);
+    border-radius: var(--r-md);
+    background: #fff; /* the plot has a light matplotlib background — framed as a printed figure */
+    cursor: zoom-in;
+  }
+
+  /* Row: on wide screens the preview sits to the right of the text. */
+  @media (min-width: 52rem) {
+    .pcard--row.pcard--has-preview {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: var(--s-6);
+      align-items: start;
+    }
+    .pcard--row .pcard__preview,
+    .pcard--row .pcard__figure { order: 2; }
+  }
+</style>

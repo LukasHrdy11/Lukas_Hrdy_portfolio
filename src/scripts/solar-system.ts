@@ -489,8 +489,6 @@ export async function mountSolarSystem(root: HTMLElement): Promise<void> {
     labelsBtn.setAttribute('aria-pressed', String(labelsOn));
     dirty = true;
   });
-  controls.querySelector('[data-act="zoom-in"]')!.addEventListener('click', () => zoomBy(0.75));
-  controls.querySelector('[data-act="zoom-out"]')!.addEventListener('click', () => zoomBy(1 / 0.75));
 
   // Pointer: mouse drags both axes; touch rotates horizontally (vertical swipes scroll
   // the page, see touch-action in the component) and pinches to zoom.

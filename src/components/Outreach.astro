@@ -4,11 +4,12 @@ import EntryList from './EntryList.astro';
 import LightCurve from './LightCurve.astro';
 import { useT, type Lang } from '../i18n/ui';
 import { onWeb, profile } from '../lib/profile';
-import { loc } from '../lib/typo';
+import { loc, typoFor } from '../lib/typo';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const typo = typoFor('cs');
 const { items, videos } = profile.outreach;
 const channel = profile.links.find((l) => l.id === 'youtube');
 const entries = onWeb(items).map((i) => ({
@@ -18,21 +19,22 @@ const entries = onWeb(items).map((i) => ({
 }));
 ---
 
-<Section id="outreach" title={t('outreach.title')}>
-  <h3 class="sub">{t('outreach.videos')}</h3>
+<Section id="outreach" title={t('outreach.title')} page>
+  <h2 class="sub">{t('outreach.videos')}</h2>
   <ul class="videos">
     {
       videos.map((v) => (
         <li>
           {v.youtube_id ? (
             <a class="video" href={`https://www.youtube.com/watch?v=${v.youtube_id}`} data-youtube={v.youtube_id} data-title={v.title}>
-              <span class="video__frame">
-                <img src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
+              <span class:list={['video__frame', { 'video__frame--crop': v.crop, 'video__frame--framed': v.framed }]}>
+                <img src={`https://i.ytimg.com/vi/${v.youtube_id}/${v.framed ? 'maxresdefault' : 'hqdefault'}.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
                 <span class="video__play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
                 </span>
               </span>
               <span class="video__title"><span class="visually-hidden">{t('outreach.play')}: </span><span lang="cs">{v.title}</span></span>
+              {(v.venue || v.date) && <span class="video__meta" lang="cs">{[v.venue, v.date && typo(v.date)].filter(Boolean).join(' · ')}</span>}
             </a>
           ) : (
             channel && <a class="video video--channel" href={channel.url}><span class="video__title" lang="cs">{v.title}</span><span>{t('outreach.channel')}</span></a>
@@ -42,7 +44,7 @@ const entries = onWeb(items).map((i) => ({
     }
   </ul>
 
-  <h3 class="sub sub--next">{t('outreach.activities')}</h3>
+  <h2 class="sub sub--next">{t('outreach.activities')}</h2>
   <EntryList entries={entries} />
   <LightCurve lang={lang} />
 </Section>
@@ -100,7 +102,7 @@ const entries = onWeb(items).map((i) => ({
   }
   .video__play {
     position: absolute;
-    left: var(--s-3);
+    right: var(--s-3);
     bottom: var(--s-3);
     display: grid;
     place-items: center;
@@ -113,5 +115,23 @@ const entries = onWeb(items).map((i) => ({
   }
   .video:hover .video__play { background: var(--c-ice); color: var(--c-night); }
   .video__title { line-height: 1.4; }
+  .video__meta { margin-top: calc(-1 * var(--s-2)); font-size: var(--t-sm); color: var(--c-dim); }
+  /* Some thumbnails carry a small logo in the bottom-right corner: enlarge slightly from the left edge
+     (vertically near the middle) so it falls outside the frame while the text at the bottom left stays. */
+  .video__frame--crop img { transform: scale(1.07); transform-origin: 0 45%; }
+  /* A thumbnail that is itself a screenshot: a dark border on the top and sides, the picture shifted down.
+     Enlarging from the bottom centre pushes the border out; the play button covers the baked-in duration. */
+  .video__frame--framed img { transform: scale(1.075); transform-origin: 50% 100%; }
+  .video__frame--framed::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 7.5rem;
+    height: 6rem;
+    background: radial-gradient(circle at 100% 100%, rgb(7 11 20 / 0.97) 0, rgb(7 11 20 / 0.92) 3.4rem, transparent 6rem);
+    pointer-events: none;
+  }
+  .video__play { z-index: 1; }
   .video--channel { padding: var(--s-5); border: 1px solid var(--c-line); border-radius: var(--r-md); }
 </style>
