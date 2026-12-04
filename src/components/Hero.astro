@@ -1,5 +1,6 @@
 ---
 import SolarSystem from './SolarSystem.astro';
+import KmcHero from './KmcHero.astro';
 import { useT, type Lang } from '../i18n/ui';
 import { cvUrl } from '../lib/cv';
 import { localPath } from '../lib/paths';
@@ -18,9 +19,18 @@ const cv = cvUrl(lang);
 const typo = typoFor(lang);
 ---
 
-<section class="hero" aria-labelledby="hero-name">
+<section class="hero" data-hero="solar" aria-labelledby="hero-name">
+  <script is:inline>
+    // PLAN.md §10.3: every page load draws the Solar System or the kMC crystal (50/50, not stored).
+    // Runs before the first paint; ?hero=solar|kmc forces one (screenshots, checks).
+    (function (el) {
+      var q = new URLSearchParams(location.search).get('hero');
+      el.dataset.hero = q === 'solar' || q === 'kmc' ? q : Math.random() < 0.5 ? 'solar' : 'kmc';
+    })(document.currentScript.parentElement);
+  </script>
   <div id="hero-scene" class="hero__scene">
-    <SolarSystem lang={lang} />
+    <div class="hero__variant" data-variant="solar"><SolarSystem lang={lang} /></div>
+    <div class="hero__variant" data-variant="kmc"><KmcHero lang={lang} /></div>
   </div>
 
   <div class="container hero__content">
@@ -35,9 +45,11 @@ const typo = typoFor(lang);
         {youtube && <a class="button button--quiet" href={youtube.url} rel="me">{t('hero.youtube')}</a>}
       </div>
     </div>
-    <p class="hero__caption">
-      {typo(t('hero.caption'))} {typo(t('hero.captionScale'))}
+    <p class="hero__caption" data-variant="solar">
       <a href={localPath(lang, '/projects/ephemerides/')}>{typo(t('hero.captionLink'))}</a>
+    </p>
+    <p class="hero__caption" data-variant="kmc">
+      <a href={localPath(lang, '/projects/kmc-sapphire/')}>{typo(t('hero.kmc.link'))}</a>
     </p>
   </div>
 </section>
@@ -59,6 +71,11 @@ const typo = typoFor(lang);
     flex-direction: column;
     padding-block: var(--s-7) var(--s-5);
   }
+  /* Only the scene drawn for this page load (and its caption) is shown. */
+  .hero[data-hero='solar'] [data-variant='kmc'],
+  .hero[data-hero='kmc'] [data-variant='solar'] { display: none; }
+  .hero__variant { width: 100%; height: 100%; }
+
   .hero__scene {
     order: 2;
     height: 62svh;

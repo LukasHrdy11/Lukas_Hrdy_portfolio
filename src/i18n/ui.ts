@@ -21,6 +21,16 @@ export const ui = {
       'Planet positions computed in your browser from JPL Keplerian elements (Standish & Williams 1992); comet C/2017 K2 uses the orbital elements from my SOČ project.',
     'hero.captionScale': 'Distances are compressed (√r); sizes are not to scale.',
     'hero.captionLink': 'About the ephemerides project',
+    'hero.kmc.link': 'About the kMC project',
+    'kmcHero.alt':
+      'Animated 3D view of a simulated sapphire film growing from 100 to 1000 deposited layers: aluminium atoms coloured by height, dopant atoms in orange',
+    'kmcHero.hint':
+      'Drag to rotate. With the keyboard: arrow keys rotate, plus and minus zoom. The pause button stops the animation and shows controls for the growth stage, the grid size and dopants only.',
+    'kmcHero.controls': 'Crystal animation controls',
+    'kmcHero.play': 'Play the animation',
+    'kmcHero.pause': 'Pause the animation',
+    'kmcHero.layers': 'Layers',
+    'kmcHero.grid': 'Grid',
     'solar.alt':
       'Interactive 3D model of the Solar System: the Sun, eight planets and comet C/2017 K2 at the displayed date',
     'solar.hint':
@@ -178,6 +188,16 @@ export const ui = {
       'Polohy planet se počítají přímo ve vašem prohlížeči z keplerovských elementů JPL (Standish & Williams 1992); kometa C/2017 K2 používá dráhové elementy z mé práce SOČ.',
     'hero.captionScale': 'Vzdálenosti jsou stlačené (√r); velikosti těles nejsou v měřítku.',
     'hero.captionLink': 'O projektu efemerid',
+    'hero.kmc.link': 'O projektu kMC',
+    'kmcHero.alt':
+      'Animovaný 3D pohled na simulovanou vrstvu safíru rostoucí od 100 do 1000 deponovaných vrstev: atomy hliníku obarvené podle výšky, atomy dopantu oranžově',
+    'kmcHero.hint':
+      'Tažením otáčíte. Z klávesnice: šipky otáčejí, plus a minus přibližují a oddalují. Tlačítko pauzy zastaví animaci a zobrazí ovládání fáze růstu, velikosti mřížky a zobrazení jen dopantů.',
+    'kmcHero.controls': 'Ovládání animace krystalu',
+    'kmcHero.play': 'Spustit animaci',
+    'kmcHero.pause': 'Pozastavit animaci',
+    'kmcHero.layers': 'Vrstvy',
+    'kmcHero.grid': 'Mřížka',
     'solar.alt':
       'Interaktivní 3D model Sluneční soustavy: Slunce, osm planet a kometa C/2017 K2 k zobrazenému datu',
     'solar.hint':

@@ -4,7 +4,7 @@
 import sharp from 'sharp';
 import { sleep, withPage } from './lib/chrome.mjs';
 
-const URL = process.env.OG_URL ?? 'http://localhost:4321/';
+const URL = process.env.OG_URL ?? 'http://localhost:4321/?hero=solar';
 const OUT = 'public/og.jpg';
 const [W, H] = [1200, 630];
 

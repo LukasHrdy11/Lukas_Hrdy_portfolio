@@ -1,0 +1,201 @@
+---
+// Hero variant (PLAN.md §10.3): the growing kMC crystal. The static snapshot (the project thumbnail)
+// is shown first and stays when WebGL or JS is unavailable.
+import Thumb from './Thumb.astro';
+import { useT, type Lang } from '../i18n/ui';
+import { withBase } from '../lib/paths';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+
+const strings = {
+  lang,
+  layers: t('kmc.layers'),
+  play: t('kmcHero.play'),
+  pause: t('kmcHero.pause'),
+};
+---
+
+<div class="kmch" data-kmc-hero data-src={withBase('/data/kmc-t10-crystal.json')} data-strings={JSON.stringify(strings)}>
+  <div class="kmch__fallback"><Thumb slug="kmc-sapphire" alt={t('kmcHero.alt')} /></div>
+  <canvas class="kmch__canvas" tabindex="0" role="img" aria-label={t('kmcHero.alt')} aria-describedby="kmc-hero-hint"></canvas>
+  <p id="kmc-hero-hint" class="visually-hidden">{t('kmcHero.hint')}</p>
+
+  <div class="kmch__controls" data-controls role="group" aria-label={t('kmcHero.controls')} hidden>
+    <div class="kmch__panel" data-panel inert>
+      <label class="kmch__row">
+        <span class="kmch__label">{t('kmcHero.layers')}</span>
+        <input class="kmch__range" type="range" min="0" max="9" step="1" value="0" data-layers />
+        <output class="kmch__out" data-layers-out></output>
+      </label>
+      <label class="kmch__row">
+        <span class="kmch__label">{t('kmcHero.grid')}</span>
+        <input class="kmch__range" type="range" min="16" max="48" step="2" value="48" data-grid />
+        <output class="kmch__out" data-grid-out></output>
+      </label>
+      <div class="kmch__row">
+        <button type="button" class="kmch__btn" data-act="dopants" aria-pressed="false">{t('kmc.dopantsOnly')}</button>
+      </div>
+    </div>
+    <div class="kmch__bar">
+      <output class="kmch__readout" data-readout></output>
+      <button type="button" class="kmch__btn kmch__btn--icon" data-act="play" aria-pressed="true" aria-label={t('kmcHero.pause')} title={t('kmcHero.pause')}>
+        <svg class="kmch__icon-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>
+        <svg class="kmch__icon-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"></path></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // three.js and the kMC data are fetched only when the hero drew this scene (see Hero.astro).
+  for (const root of document.querySelectorAll<HTMLElement>('[data-kmc-hero]')) {
+    if (root.closest<HTMLElement>('[data-hero]')?.dataset.hero !== 'kmc') continue;
+    import('../scripts/kmc-hero')
+      .then((m) => m.mountKmcHero(root))
+      .catch(() => {
+        /* the static snapshot stays */
+      });
+  }
+</script>
+
+<style is:global>
+  .kmch {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+  }
+  .kmch__fallback,
+  .kmch__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .kmch__fallback { transition: opacity 600ms var(--ease), visibility 0s 600ms; }
+  .kmch__fallback .thumb { width: 100%; height: 100%; object-fit: cover; }
+  .kmch__canvas {
+    display: block;
+    opacity: 0;
+    cursor: grab;
+    /* touch: horizontal drag rotates, vertical swipe still scrolls the page */
+    touch-action: pan-y;
+    transition: opacity 600ms var(--ease);
+  }
+  .kmch__canvas:focus-visible { outline-offset: -4px; }
+  .kmch.is-dragging .kmch__canvas { cursor: grabbing; }
+  .kmch.is-live .kmch__canvas { opacity: 1; }
+  .kmch.is-live .kmch__fallback { opacity: 0; visibility: hidden; }
+
+  .kmch__controls {
+    position: absolute;
+    right: var(--gutter);
+    bottom: var(--s-4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--s-2);
+    pointer-events: none;
+  }
+  .kmch__controls[hidden] { display: none; }
+  .kmch__controls > * { pointer-events: auto; }
+
+  .kmch__bar { display: flex; align-items: center; gap: var(--s-3); }
+  .kmch__readout {
+    color: var(--c-dim);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 6px var(--c-night), 0 0 2px var(--c-night);
+  }
+
+  .kmch__panel {
+    display: grid;
+    gap: var(--s-1);
+    width: 17rem;
+    max-width: calc(100vw - 2 * var(--gutter));
+    padding: var(--s-2) var(--s-3);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-sm);
+    background: rgb(7 11 20 / 0.78);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 450ms var(--ease), transform 450ms var(--ease), visibility 0s 450ms;
+  }
+  .kmch.is-paused .kmch__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 450ms var(--ease), transform 450ms var(--ease);
+  }
+  .kmch__row { display: flex; align-items: center; gap: var(--s-3); min-height: 2rem; }
+  .kmch__label { flex: 0 0 4rem; color: var(--c-dim); }
+  .kmch__out { flex: 0 0 4rem; color: var(--c-star); font-variant-numeric: tabular-nums; text-align: right; }
+
+  .kmch__btn {
+    min-height: 2rem;
+    padding: 0 var(--s-3);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-sm);
+    background: rgb(7 11 20 / 0.6);
+    color: var(--c-star);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+  }
+  .kmch__btn:hover { border-color: var(--c-ice); color: var(--c-ice); }
+  .kmch__btn[data-act='dopants'][aria-pressed='true'] {
+    border-color: var(--c-ice);
+    background: color-mix(in srgb, var(--c-ice) 12%, rgb(7 11 20 / 0.6));
+    color: var(--c-ice);
+  }
+  /* The pause button stays quiet until it is needed. */
+  .kmch__btn--icon { display: inline-grid; place-items: center; width: 2rem; padding: 0; opacity: 0.7; }
+  .kmch__btn--icon:hover,
+  .kmch__btn--icon:focus-visible,
+  .kmch.is-paused .kmch__btn--icon { opacity: 1; }
+  .kmch__btn[aria-pressed='true'] .kmch__icon-play,
+  .kmch__btn[aria-pressed='false'] .kmch__icon-pause { display: none; }
+
+  .kmch__range {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 2rem;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  .kmch__range::-webkit-slider-runnable-track { height: 2px; background: var(--c-line-strong); }
+  .kmch__range::-moz-range-track { height: 2px; background: var(--c-line-strong); }
+  .kmch__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -6px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--c-ice);
+  }
+  .kmch__range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--c-ice); }
+
+  @media (pointer: coarse) {
+    .kmch__btn { min-height: 2.5rem; }
+    .kmch__btn--icon { width: 2.5rem; }
+    .kmch__range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -9px; }
+    .kmch__range::-moz-range-thumb { width: 20px; height: 20px; }
+  }
+  @media (min-width: 56rem) {
+    .kmch__controls { bottom: var(--s-5); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kmch__fallback,
+    .kmch__canvas,
+    .kmch__panel { transition: none; }
+  }
+</style>

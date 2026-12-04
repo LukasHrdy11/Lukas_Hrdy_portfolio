@@ -46,8 +46,11 @@ const speeds: [number, UiKey][] = [
 </div>
 
 <script>
-  // three.js is fetched only once the scene scrolls near the viewport.
+  // three.js is fetched only once the scene scrolls near the viewport, and in the hero only when
+  // the hero drew this scene (see Hero.astro).
   for (const root of document.querySelectorAll<HTMLElement>('[data-solar]')) {
+    const hero = root.closest<HTMLElement>('[data-hero]');
+    if (hero && hero.dataset.hero !== 'solar') continue;
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
