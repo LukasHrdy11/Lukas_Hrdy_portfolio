@@ -23,6 +23,7 @@ Feedback log (Lukáš's review comments that change the plan go here):
 - 2026-11-14: the deuteron internship was at the Institute of Physics (Fyzikální ústav AV ČR), not the Nuclear Physics Institute — fixed in `content/profile.yaml`.
 - 2026-11-14 (phase 2 review): from now on every phase must be self-checked in the browser with Claude in Chrome before the ⏸ message (protocol step 3); the earlier "no screenshots" rule is dropped.
 - 2026-12-11: web only — "Research and internships" list removed (it duplicated Projects); page `/experience/` renamed to `/education/` (education + language stays). `experience` in YAML now feeds the CV only. Variable-stars atlas and clinical AI projects hidden from web (`web: false`), kept in CV. Supervisor line on every project card. Two talks removed. "Zvaž vědu!" Prague (06/2025) added with recording link; Brno dated 09/2024. These override the `/experience/` and project-list notes in §10.
+- 2026-12-11 (later): from Lukáš's research description PDF (`popis_výsledků.pdf`, private, not published): new SST-1M plot and web-only `summary_web` (single telescope reaching stereo-mode resolution — Lukáš's statement); H–Kr plot on the deuteron page; deuteron internship is at the Nuclear Physics Institute (ÚJF AV ČR) — Lukáš confirmed the PDF, **supersedes the 2026-11-14 note below** (re-confirmed). In the SST-1M plot the collaboration curve is their **mono** reconstruction, not stereo.
 - 2026-11-15: IWAA workshops moved from Experience to Awards, the TU Chemnitz practical course to language stays, CCD photometry to Skills (web and CV, single YAML source).
 - 2026-12-04 (redesign grilling session): the site becomes multi-page and gets the phases 6–9 below. **§10 overrides §6 (page map, hero, YouTube) and §9 wherever they conflict.**
 - 2026-12-04 (phase 6 review): `/projects/` is NOT sorted chronologically — featured projects first, then the other projects in their YAML order. The video „Novinky v astronomii a fyzice za rok 2025“ (`0Ul1NaCgEdI`, Hvězdárna Zlín, 23. 2. 2026) stays (4 videos, newest first).
@@ -81,7 +82,7 @@ No UI framework is required; use Astro components + vanilla TS islands (`<script
 |---|---|
 | `content/profile.yaml` | ALL text content, CZ+EN (person, about, interests, featured_projects, other_projects, experience, education, awards, outreach, skills, languages). Lines with `TODO(Lukáš)` = unresolved: render gracefully (see §7). Lukáš edits this file by hand later → keep its shape; you may add fields, document them in the header comment. |
 | `public/media/lukas-hrdy.jpg` | portrait 847×900, EXIF stripped. Generate responsive/AVIF variants via `astro:assets` (move a copy to `src/assets/` if needed). |
-| `public/media/sst1m-angular-resolution.jpg` | SST-1M result plot (light matplotlib background — frame it as a "figure", don't invert colors). |
+| `public/media/sst1m-angular-resolution.png` | SST-1M result plot (light matplotlib background — frame it as a "figure", don't invert colors). |
 | `public/media/soc-vypocet-poloh-nebeskych-teles.pdf` | SOČ thesis (1.7 MB, checked: no private data). |
 | `public/data/orbits.json` | JPL Table 1 Keplerian elements + rates (8 bodies) and comet C/2017 K2 elements; includes the method text. |
 | `public/data/kmc-t10-crystal.json` (695 kB) | kMC 3D crystal frames (schema §6.2). Lazy-load only on the kMC page. |

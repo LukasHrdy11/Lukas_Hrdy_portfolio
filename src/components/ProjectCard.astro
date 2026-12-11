@@ -22,6 +22,7 @@ const href = featured ? localPath(lang, `/projects/${p.slug}/`) : undefined;
 const vizKey = featured ? (p as FeaturedProject).visualization : undefined;
 const viz = vizKey && thumbSrc(p.slug) ? vizKey : undefined;
 const image = featured ? undefined : (p as OtherProject).image;
+const summary = (!featured && (p as OtherProject).summary_web) || p.summary;
 const Title = layout === 'row' ? 'h2' : 'h3';
 ---
 
@@ -51,7 +52,7 @@ const Title = layout === 'row' ? 'h2' : 'h3';
       <span>{loc(p.org, lang)}</span>
     </p>
     {p.supervisor && <p class="pcard__supervisor">{t('project.supervisor')}: {p.supervisor}</p>}
-    <p class="pcard__summary">{loc(p.summary, lang)}</p>
+    <p class="pcard__summary">{loc(summary, lang)}</p>
     <ul class="pcard__tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
   </div>
 </article>

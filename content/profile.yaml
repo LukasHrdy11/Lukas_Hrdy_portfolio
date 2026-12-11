@@ -12,6 +12,7 @@
 #      CV se musí vejít na 2 strany, jinak `npm run cv` skončí chybou.)
 #   - `web: false` = položka jen v CV, ne na webu.
 #   - U položky v `outreach.items` lze přidat `url:` → název bude odkaz (web i CV).
+#   - `summary_web` u ostatních projektů: delší/jiný popis jen pro web; CV dál tiskne `summary`.
 #   - Po změně: git add . && git commit -m "..." && git push
 #     → GitHub Actions automaticky postaví web i CV (cca 2 min).
 #   - Řádky začínající # jsou komentáře (nic nedělají).
@@ -39,8 +40,8 @@ about:
     Studuji fyziku na Matematicko-fyzikální fakultě Univerzity Karlovy. Baví mě místo,
     kde se fyzika potkává s programováním: kinetické Monte Carlo simulace růstu tenkých
     vrstev, numerické řešení kvantově mechanických úloh a zpracování astronomických dat.
-    Od střední školy jsem prošel stážemi na Astronomickém ústavu a Fyzikálním ústavu
-    AV ČR. Jsem přesvědčen, že věda, aby mohla růst, musí být předávána nezaujatě
+    Od střední školy jsem prošel stážemi na Astronomickém ústavu a Ústavu jaderné
+    fyziky AV ČR. Jsem přesvědčen, že věda, aby mohla růst, musí být předávána nezaujatě
     a maximálně objektivně, ale také s nadšením a radostí, proto pravidelně přednáším
     na hvězdárnách o tom, co mě baví nejvíce.
   en: >-
@@ -48,7 +49,7 @@ about:
     I enjoy the place where physics meets programming: kinetic Monte Carlo simulations of
     thin-film growth, numerical solutions of quantum-mechanical problems, and astronomical
     data processing. Since secondary school I have done research internships at the
-    Astronomical Institute and the Institute of Physics of the Czech Academy of Sciences.
+    Astronomical Institute and the Nuclear Physics Institute of the Czech Academy of Sciences.
     I believe that for science to grow, it has to be passed on impartially and as
     objectively as possible, but also with enthusiasm and joy, which is why I regularly
     give talks at observatories about what I enjoy most.
@@ -137,8 +138,8 @@ featured_projects:
       en: "The deuteron: numerical bound-state solution"
     period: "01/2024 – 11/2024"
     org:
-      cs: "Stáž Otevřená věda, Fyzikální ústav AV ČR"
-      en: "Open Science internship, Institute of Physics of the Czech Academy of Sciences"
+      cs: "Stáž Otevřená věda, Ústav jaderné fyziky AV ČR"
+      en: "Open Science internship, Nuclear Physics Institute of the Czech Academy of Sciences"
     supervisor: "Ing. Martin Schäfer, Ph.D."
     tags: [Python, NumPy, SciPy, Numerov, "nuclear physics"]
     award:
@@ -152,15 +153,18 @@ featured_projects:
         - "Deuteron je nejjednodušší atomové jádro. Tenzorová složka jaderné síly v něm míchá s-vlnu (l = 0) a d-vlnu (l = 2), takže radiální Schrödingerova rovnice se stává soustavou dvou vázaných rovnic."
         - "Napsal jsem maticovou Numerovovu metodu pro vázané kanály s realistickým potenciálem (centrální, tenzorová a spin-orbitální část). Vazebnou energii hledám podmínkou navázání řešení integrovaných zvenku a zevnitř, z normované vlnové funkce pak počítám další vlastnosti deuteronu."
         - "Na stáži jsem metody použil i na fázové posuny nukleon-nukleonového rozptylu a na spektra kvarkonií (exotických mezonů)."
+        - "Stejný kód lze použít i na atomární rozptyl, například H–Kr (graf níže)."
       en:
         - "The deuteron is the simplest nucleus. The tensor part of the nuclear force mixes the s-wave (l = 0) and the d-wave (l = 2), so the radial Schrödinger equation becomes two coupled equations."
         - "I implemented a matrix Numerov method for coupled channels with a realistic potential (central, tensor and spin–orbit parts). The binding energy is found by matching the outward and inward solutions; the normalized wave function then gives further properties of the deuteron."
         - "During the internship I also applied the methods to nucleon–nucleon scattering phase shifts and to quarkonium (exotic meson) spectra."
+        - "The same code also handles atomic scattering, for example H–Kr (plot below)."
     results:
       - { cs: "Vazebná energie −2,23 MeV (experiment −2,2246 MeV)", en: "Binding energy −2.23 MeV (experiment −2.2246 MeV)" }
       - { cs: "Vlnová funkce se složkami s- a d-vlny", en: "Wave function with s- and d-wave components" }
       - { cs: "Pravděpodobnost d-stavu P_D ≈ 6,5 %", en: "D-state probability P_D ≈ 6.5 %" }
       - { cs: "Poloměr (rms) ≈ 1,92 fm (experiment 1,97 fm), kvadrupólový moment Q ≈ 0,274 fm² (experiment 0,286 fm²)", en: "RMS radius ≈ 1.92 fm (experiment 1.97 fm), quadrupole moment Q ≈ 0.274 fm² (experiment 0.286 fm²)" }
+    figure: { src: "/media/deuteron-h-kr-cross-section.png", width: 925, height: 610, alt: { cs: "Účinný průřez v závislosti na energii pro rozptyl H–Kr", en: "Cross-section vs. energy for H–Kr scattering (axis labels in Czech)" }, caption: { cs: "Vypočtený účinný průřez pro rozptyl H–Kr v závislosti na energii.", en: "Computed cross-section for H–Kr scattering as a function of energy." } }
     visualization: deuteron-wavefunction   # data: /data/deuteron.json
     links: []
     cv: true
@@ -212,7 +216,10 @@ other_projects:
     summary:
       cs: "Optimalizace rekonstrukce polohy zdroje pro Čerenkovovy teleskopy SST-1M metodou DISP: modely Random Forest pro velikost a znaménko vektoru DISP, natrénované na Monte Carlo simulacích spršek."
       en: "Optimizing source-position reconstruction for the SST-1M Cherenkov telescopes with the DISP method: Random Forest models for the DISP norm and sign, trained on Monte Carlo shower simulations."
-    image: { src: "/media/sst1m-angular-resolution.jpg", width: 998, height: 589, alt: { cs: "Úhlové rozlišení v závislosti na energii: natrénovaný model vs. analytický model, s řezem na disp_sign", en: "Angular resolution vs. energy: trained model vs. analytic model, with disp_sign cut" } }
+    summary_web:
+      cs: "Rekonstrukce směru příletu gama fotonů pro Čerenkovovy teleskopy SST-1M metodou DISP s modely Random Forest, natrénovanými na Monte Carlo simulacích spršek. S jedním teleskopem se mi podařilo dosáhnout stejného úhlového rozlišení jako ve stereo režimu."
+      en: "Reconstructing gamma-ray arrival directions for the SST-1M Cherenkov telescopes with the DISP method, using Random Forest models trained on Monte Carlo shower simulations. With a single telescope, I reached the same angular resolution as in stereo mode."
+    image: { src: "/media/sst1m-angular-resolution.png", width: 925, height: 585, alt: { cs: "Úhlové rozlišení v závislosti na energii fotonu: můj model vs. mono rekonstrukce kolaborace SST-1M", en: "Angular resolution vs. photon energy: my model vs. the SST-1M collaboration’s mono reconstruction (axis labels in Czech)" } }
     cv: true
 
   - slug: variable-stars-atlas
@@ -261,7 +268,7 @@ experience:
   - { period: "02/2026 – ", title: { cs: "Kinetické Monte Carlo simulace růstu safíru (SFG)", en: "Kinetic Monte Carlo simulation of sapphire growth (SFG grant)" }, org: { cs: "KFPP MFF UK", en: "Dept. of Surface and Plasma Science, Charles University" }, supervisor: "doc. RNDr. Pavel Kocán, Ph.D.", project: kmc-sapphire }
   - { period: "09/2026", title: { cs: "Simulace zpětné vazby STM a FM-AFM", en: "STM & FM-AFM feedback-loop simulation" }, org: { cs: "Letní studentský projekt KFPP 2026", en: "KFPP Summer Student Project 2026" }, supervisor: "doc. RNDr. Pavel Kocán, Ph.D.", project: afm-stm }
   - { period: "11/2023 – 01/2025", title: { cs: "Optimalizace rekonstrukce pozice příletu gama spršek", en: "Optimizing arrival-position reconstruction of gamma-ray showers" }, org: { cs: "Astronomický ústav AV ČR", en: "Astronomical Institute, Czech Academy of Sciences" }, supervisor: "Ing. Mgr. Jakub Juryšek, Ph.D.", project: sst1m }
-  - { period: "01/2024 – 11/2024", title: { cs: "Vývoj numerických metod pro kvantově mechanické systémy", en: "Numerical methods for quantum-mechanical systems" }, org: { cs: "Stáž Otevřená věda, Fyzikální ústav AV ČR", en: "Open Science internship, Institute of Physics, Czech Academy of Sciences" }, supervisor: "Ing. Martin Schäfer, Ph.D.", project: deuteron }
+  - { period: "01/2024 – 11/2024", title: { cs: "Vývoj numerických metod pro kvantově mechanické systémy", en: "Numerical methods for quantum-mechanical systems" }, org: { cs: "Stáž Otevřená věda, Ústav jaderné fyziky AV ČR", en: "Open Science internship, Nuclear Physics Institute, Czech Academy of Sciences" }, supervisor: "Ing. Martin Schäfer, Ph.D.", project: deuteron }
   - { period: "01/2023 – 11/2023", title: { cs: "Tvorba fotometrického atlasu proměnných hvězd", en: "Photometric atlas of variable stars" }, org: { cs: "Stáž Otevřená věda, Astronomický ústav AV ČR", en: "Open Science internship, Astronomical Institute, Czech Academy of Sciences" }, supervisor: "Mgr. Jan Štrobl", project: variable-stars-atlas }
   - { period: "09/2022 – 06/2023", title: { cs: "Vývoj programu pro predikci poloh nebeských těles", en: "Program for predicting positions of celestial bodies" }, org: { cs: "SOČ – fyzika, Hvězdárna Zlín", en: "SOČ – physics, Zlín Observatory" }, supervisor: "Ing. Vratislav Zíka", project: ephemerides }
 

@@ -33,6 +33,14 @@ const links = p.links ?? [];
 
     <div class="project__body">
       {body.map((text) => <p>{text}</p>)}
+      {
+        p.figure && (
+          <figure class="project__figure">
+            <img src={withBase(p.figure.src)} alt={loc(p.figure.alt, lang)} width={p.figure.width} height={p.figure.height} loading="lazy" decoding="async" />
+            <figcaption class="viz-caption">{loc(p.figure.caption, lang)}</figcaption>
+          </figure>
+        )
+      }
     </div>
 
     <figure class="project__viz" data-viz={p.visualization}>
@@ -136,6 +144,10 @@ const links = p.links ?? [];
   }
 
   .project__body { display: grid; gap: var(--s-4); max-width: var(--measure); }
+
+  .project__figure { margin: var(--s-3) 0 0; max-width: 32rem; }
+  /* Light matplotlib plot — framed as a printed figure. */
+  .project__figure img { display: block; width: 100%; height: auto; padding: var(--s-2); border-radius: var(--r-md); background: #fff; }
 
   .project__solar { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-sm); overflow: hidden; }
   @media (max-width: 36rem) {

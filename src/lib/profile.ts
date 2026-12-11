@@ -18,6 +18,7 @@ export interface FeaturedProject {
   body: { cs: string[]; en: string[] };
   results: L[];
   caveat?: L;
+  figure?: { src: string; alt: L; caption: L; width: number; height: number };
   visualization?: string;
   links: ProjectLink[];
   web?: boolean;
@@ -31,6 +32,7 @@ export interface OtherProject {
   supervisor?: string;
   tags: string[];
   summary: L;
+  summary_web?: L;
   image?: { src: string; alt: L; width?: number; height?: number };
   web?: boolean;
 }
