@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site }) => {
     '/',
     '/projects/',
     ...onWeb(profile.featured_projects).map((p) => `/projects/${p.slug}/`),
-    '/experience/',
+    '/education/',
     '/outreach/',
     '/skills/',
   ];

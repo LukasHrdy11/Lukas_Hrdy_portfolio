@@ -15,6 +15,7 @@ const channel = profile.links.find((l) => l.id === 'youtube');
 const entries = onWeb(items).map((i) => ({
   when: i.period,
   title: loc(i.title, lang),
+  href: i.url,
   lines: [loc(i.detail, lang)],
 }));
 ---

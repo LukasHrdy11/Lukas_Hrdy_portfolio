@@ -1,0 +1,26 @@
+---
+import Section from './Section.astro';
+import EntryList, { type Entry } from './EntryList.astro';
+import { useT, type Lang } from '../i18n/ui';
+import { onWeb, profile, type TimelineItem } from '../lib/profile';
+import { loc } from '../lib/typo';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+
+const toEntry = (item: TimelineItem): Entry => ({ when: item.period, title: loc(item.title, lang) });
+---
+
+<Section id="education" title={t('education.title')} page>
+  <EntryList entries={onWeb(profile.education).map(toEntry)} />
+  <h2 class="sub">{t('education.stays')}</h2>
+  <ul class="stays">
+    {profile.language_stays.map((s) => <li>{loc(s, lang)}</li>)}
+  </ul>
+</Section>
+
+<style>
+  .sub { margin-block: var(--s-8) var(--s-5); font-size: var(--t-h3); }
+  .stays { display: grid; gap: var(--s-3); max-width: var(--measure); color: var(--c-dim); font-size: var(--t-sm); }
+</style>

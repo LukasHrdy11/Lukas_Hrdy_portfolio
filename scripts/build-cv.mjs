@@ -130,7 +130,10 @@ function render(lang) {
     .map((p) => entry(p.period, [`\\textbf{${t(p.title)}}`, p.org && t(p.org), small(t(p.summary)), ...projectLinks(p)]));
 
   const outreach = inCv(profile.outreach?.items).map((item) =>
-    entry(item.period, [`\\textbf{${t(item.title)}}`, item.detail && t(item.detail)]),
+    entry(item.period, [
+      item.url ? `\\textbf{\\href{${hrefUrl(item.url)}}{${t(item.title)}}}` : `\\textbf{${t(item.title)}}`,
+      item.detail && t(item.detail),
+    ]),
   );
 
   const skills = inCv(profile.skills).map((s) => entry(s.area[lang], [t(s.items)]));

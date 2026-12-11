@@ -11,6 +11,7 @@
 #      přes `project:`; projekty bez takové položky jdou do sekce „Další projekty“.
 #      CV se musí vejít na 2 strany, jinak `npm run cv` skončí chybou.)
 #   - `web: false` = položka jen v CV, ne na webu.
+#   - U položky v `outreach.items` lze přidat `url:` → název bude odkaz (web i CV).
 #   - Po změně: git add . && git commit -m "..." && git push
 #     → GitHub Actions automaticky postaví web i CV (cca 2 min).
 #   - Řádky začínající # jsou komentáře (nic nedělají).
@@ -215,6 +216,7 @@ other_projects:
     cv: true
 
   - slug: variable-stars-atlas
+    web: false
     title:
       cs: "Fotometrický atlas proměnných hvězd"
       en: "Photometric atlas of variable stars"
@@ -240,6 +242,7 @@ other_projects:
     cv: true
 
   - slug: clinical-ai
+    web: false
     title:
       cs: "Software pro klinickou praxi"
       en: "Software for clinical practice"
@@ -252,7 +255,7 @@ other_projects:
     cv: true
 
 # ---------------------------------------------------------------------
-#  ZKUŠENOSTI (časová osa) — vědecké zkušenosti z CV
+#  ZKUŠENOSTI (časová osa) — jen v CV (na webu je zastupují projekty)
 # ---------------------------------------------------------------------
 experience:
   - { period: "02/2026 – ", title: { cs: "Kinetické Monte Carlo simulace růstu safíru (SFG)", en: "Kinetic Monte Carlo simulation of sapphire growth (SFG grant)" }, org: { cs: "KFPP MFF UK", en: "Dept. of Surface and Plasma Science, Charles University" }, supervisor: "doc. RNDr. Pavel Kocán, Ph.D.", project: kmc-sapphire }
@@ -285,7 +288,8 @@ outreach:
     - { period: "2024 – ", title: { cs: "Vedoucí na astronomickém táboře Hvězdárny Zlín (každé léto)", en: "Leader at the Zlín Observatory astronomy camp (every summer)" }, detail: { cs: "Mimo jiné s dětmi pozorujeme proměnné hvězdy a zpracováváme jejich světelné křivky.", en: "Among other things, we observe variable stars with the kids and reduce their light curves." } }
     - { period: "2021 – 2025", title: { cs: "Vedení astronomického kroužku (Hvězdárna Zlín)", en: "Running the astronomy club (Zlín Observatory)" }, detail: { cs: "Začátečnický a pokročilý kurz, víkendové akce", en: "Beginner and advanced courses, weekend events" } }
     - { period: "2024 – ", title: { cs: "Člen výboru Zlínské astronomické společnosti", en: "Board member, Zlín Astronomical Society" } }
-    - { period: "2024", title: { cs: "Prezentace na akci Zvaž vědu! (Brno)", en: "Talk at “Zvaž vědu!” (Brno)" }, detail: { cs: "SOČ, Astronomická olympiáda a Otevřená věda", en: "SOČ, the Astronomy Olympiad and Open Science" } }
+    - { period: "06/2025", title: { cs: "Prezentace na akci Zvaž vědu! (Praha, Senát Parlamentu ČR)", en: "Talk at “Zvaž vědu!” (Prague, Senate of the Czech Republic)" }, detail: { cs: "SOČ, Astronomická olympiáda a Otevřená věda", en: "SOČ, the Astronomy Olympiad and Open Science" }, url: "https://youtu.be/0CwDwYCi7C0" }
+    - { period: "09/2024", title: { cs: "Prezentace na akci Zvaž vědu! (Brno)", en: "Talk at “Zvaž vědu!” (Brno)" }, detail: { cs: "SOČ, Astronomická olympiáda a Otevřená věda", en: "SOČ, the Astronomy Olympiad and Open Science" } }
   videos:
     # youtube_id = 11 znaků z adresy youtube.com/watch?v=XXXXXXXXXXX
     # venue, date = kde a kdy přednáška byla (zobrazí se pod názvem)
@@ -293,8 +297,6 @@ outreach:
     # framed: true = náhled na YouTube je sám screenshot s černým okrajem a časem v rohu → ořízne okraj
     - { title: "Problémy současné kosmologie", youtube_id: "mHBBkEn1YzM", venue: "Hvězdárna Zlín", date: "16. 11. 2026" }
     - { title: "Na vlnách časoprostoru", youtube_id: "yqYEw3zkAfA", venue: "Hvězdárna Ďáblice", date: "15. 4. 2026", crop: true }
-    - { title: "Novinky v astronomii a fyzice za rok 2025", youtube_id: "0Ul1NaCgEdI", venue: "Hvězdárna Zlín", date: "23. 2. 2026", framed: true }
-    - { title: "Černé díry", youtube_id: "TY1Vo4Q_p3Y", venue: "Hvězdárna Zlín", date: "3. 3. 2025" }
   astrocamp_lightcurve:
     data: "/data/light-curves.json"
     show: drak          # FU Dra, noc 2.–3. 7. 2025

@@ -50,6 +50,7 @@ const Title = layout === 'row' ? 'h2' : 'h3';
       <span class="mono">{p.period.trim()}</span>
       <span>{loc(p.org, lang)}</span>
     </p>
+    {p.supervisor && <p class="pcard__supervisor">{t('project.supervisor')}: {p.supervisor}</p>}
     <p class="pcard__summary">{loc(p.summary, lang)}</p>
     <ul class="pcard__tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
   </div>
@@ -104,6 +105,7 @@ const Title = layout === 'row' ? 'h2' : 'h3';
     color: var(--c-dim);
   }
   .pcard__meta .mono { font-size: var(--t-xs); }
+  .pcard__supervisor { font-size: var(--t-sm); line-height: 1.5; color: var(--c-dim); }
   .pcard__summary { margin-top: var(--s-3); max-width: var(--measure); }
   .pcard__tags {
     display: flex;

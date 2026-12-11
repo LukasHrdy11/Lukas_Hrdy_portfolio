@@ -22,6 +22,7 @@
 Feedback log (Lukáš's review comments that change the plan go here):
 - 2026-11-14: the deuteron internship was at the Institute of Physics (Fyzikální ústav AV ČR), not the Nuclear Physics Institute — fixed in `content/profile.yaml`.
 - 2026-11-14 (phase 2 review): from now on every phase must be self-checked in the browser with Claude in Chrome before the ⏸ message (protocol step 3); the earlier "no screenshots" rule is dropped.
+- 2026-12-11: web only — "Research and internships" list removed (it duplicated Projects); page `/experience/` renamed to `/education/` (education + language stays). `experience` in YAML now feeds the CV only. Variable-stars atlas and clinical AI projects hidden from web (`web: false`), kept in CV. Supervisor line on every project card. Two talks removed. "Zvaž vědu!" Prague (06/2025) added with recording link; Brno dated 09/2024. These override the `/experience/` and project-list notes in §10.
 - 2026-11-15: IWAA workshops moved from Experience to Awards, the TU Chemnitz practical course to language stays, CCD photometry to Skills (web and CV, single YAML source).
 - 2026-12-04 (redesign grilling session): the site becomes multi-page and gets the phases 6–9 below. **§10 overrides §6 (page map, hero, YouTube) and §9 wherever they conflict.**
 - 2026-12-04 (phase 6 review): `/projects/` is NOT sorted chronologically — featured projects first, then the other projects in their YAML order. The video „Novinky v astronomii a fyzice za rok 2025“ (`0Ul1NaCgEdI`, Hvězdárna Zlín, 23. 2. 2026) stays (4 videos, newest first).
@@ -196,11 +197,11 @@ Everything here was decided with Lukáš; do not re-litigate. One phase per sess
 - **Main page `/` and `/cs/`**, in this order: Hero → About → Projects (only the 4 featured) → Awards → Contact.
 - **New standalone pages** (EN + `/cs/…`, same layout/header/footer, add to `sitemap.xml`):
   - `/projects/` — **all** projects (featured + the former "other" ones: SST-1M, variable-stars atlas, StarChip, clinical AI), **chronologically newest first, no featured/other split**. Featured ones link to their existing subpage `/projects/<slug>/`; the others have no subpage (text + optional enlargeable image, e.g. SST-1M figure, keep the zoom dialog). Keep the `project-<slug>` anchors working for experience links.
-  - `/experience/` — current Experience timeline + education + language stays.
+  - `/education/` — education + language stays (was `/experience/` with a research timeline until 2026-12-11).
   - `/outreach/` — the 3 videos + activities list + astro-camp light curve.
   - `/skills/` — skills + languages.
 - The "Other projects" block disappears from the main page (it lives only on `/projects/`). Experience, Outreach, Skills sections disappear from the main page.
-- **Header nav** contains only what is *not* on the main page, left to right: **Projects · Experience · Outreach · Skills** (CS: Projekty · Zkušenosti · Popularizace · Dovednosti) + EN/CS switch. Projects appears both on the main page and in the nav — intended. The **CV link is removed from the header** (it is in the hero). The name on the left links home. Language switch must map each new page to its counterpart.
+- **Header nav** contains only what is *not* on the main page, left to right: **Projects · Education · Outreach · Skills** (CS: Projekty · Vzdělání · Popularizace · Dovednosti) + EN/CS switch. Projects appears both on the main page and in the nav — intended. The **CV link is removed from the header** (it is in the hero). The name on the left links home. Language switch must map each new page to its counterpart.
 
 **Content changes (YAML single source → affects web and CV)**
 - Featured project order: **kMC → afm-stm → deuteron → ephemerides** (reorder `featured_projects` in YAML; CV order changes too — approved).
